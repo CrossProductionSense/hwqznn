@@ -1,0 +1,327 @@
+{
+  "schema": "quantrisk-refactor-ceilings/1",
+  "purpose": "The policy asset REFACTOR_PROMPT.md \u00a74.3 names. The snapshot at build/orphan_inventory.json is telemetry; this file is what a run is measured against. Each key states the phase that must reach it, the value that proves it can fail, and the corpus it was read from.",
+  "source_of_readings": "uv run python -m tools.inventory_orphan_code",
+  "baseline": {
+    "revision": "7da82b123f0e7cbc8bb19412f4369f8ceae4064b",
+    "vantage": "a detached worktree created by `git worktree add --detach <sibling-directory> 7d4f656` for the gate suite (the path is a parameter of the machine, not a fact of the lane); the collector's readings named in this file were taken in the development checkout at this revision, and every reading in the snapshot names its own command",
+    "tracked_python_files": 86,
+    "python_files_outside_the_package": 63,
+    "manifest_artifacts": 95,
+    "declared_plants": 172
+  },
+  "byte_only_evidence": {
+    "criterion": "manifest entries whose `content_sha256` is null -- what `canonical_text` returns for anything that is neither JSON nor CSV, so the entry's only owner is its byte hash",
+    "declared_by_extension": {
+      ".md": 1,
+      ".png": 17
+    },
+    "law": "L1 / V2-08",
+    "why": "A re-run necessarily rewrites bytes it holds no measurement of, so L1's content comparison has nothing to compare and the verifier's only reading is CHANGED. V2-08 asked for this set to be declared before the single re-run rather than discovered during it; what happened instead is recorded in REFACTOR_LEDGER.md §9, and this key is the declaration arriving late rather than a second account of it."
+  },
+  "ceilings": [
+    {
+      "key": "bootstrap_sites_outside_package",
+      "law": "L6",
+      "metric": "count of sys.path.insert/append sites in tracked Python outside python/quantrisk",
+      "measured_at_baseline": 10,
+      "max": 0,
+      "reach_by_phase": "P3.4",
+      "corpus": "every tracked *.py outside python/quantrisk, ast-parsed; the site's file, line and injected expression are printed in the snapshot",
+      "can_fail_because": "the baseline value is 10, not 0, and each of the ten is listed by file and line",
+      "exemptions": [],
+      "exemption_note": "L6 allows one declared test-bootstrap site. The census found none in tests/python/conftest.py, so the exemption list is empty and a future addition must be justified here by name before it can pass."
+    },
+    {
+      "key": "by_path_load_sites",
+      "law": "L6",
+      "metric": "count of importlib.util.spec_from_file_location / SourceFileLoader call sites outside python/quantrisk",
+      "measured_at_baseline": 19,
+      "max": 0,
+      "reach_by_phase": "P3.3 for tests and studies, P3.2 for the mutation harness",
+      "corpus": "the same corpus; each site printed with the path expression it names",
+      "can_fail_because": "19 sites exist today across 18 files, including five studies that load sibling studies at import time",
+      "exemptions": [],
+      "note": "these are not only test plumbing: experiments/fourth_order_crossing_map/run.py and experiments/sixth_book_crossing_map/run.py load a published sibling study rather than re-implementing it, which is what makes 'the same truncation plus the next order' a claim the file cannot quietly break. The destination is a package import of the same sibling, not a copy. A dynamic load is invisible to this census by construction: it reads static import edges, so a file reached only through `importlib` -- or through pytest's own path insertion -- has no edge for it to see. That is why `runtime_reachability_gap` sits beside this count, and why driving this one to zero never made the thirteen files it called dead actually dead."
+    },
+    {
+      "key": "commands_not_module_path",
+      "law": "L4",
+      "metric": "manifest entries whose generated_by_command does not parse as `uv run python -m <module>`",
+      "measured_at_baseline": 95,
+      "max": 0,
+      "reach_by_phase": "P3.5",
+      "corpus": "all 95 evidence/manifest.json artifacts, each classified into one of the seven \u00a74.1 #3 forms",
+      "can_fail_because": "at the baseline zero of the 95 entries parsed as `uv run python -m <module>`; a single entry left in the old form reddens it. Reached 0 at P3.5: the re-run recorded each task's canonical invocation, the fixture commands lost their prose annotation, and the classifier's `-m ` branch -- unreachable while the bare interpreter prefix matched first, and wrong in its path composition once it was reached -- now resolves both `tools.*` at the root and `quantrisk.*` under the package directory.",
+      "exemptions": [],
+      "note": "The 16 offline-fixture entries used to carry their provenance note inside the command field, which made the command unparsable; the note now lives in the sidecar the entry's own `command_recorded_in` points at, so no exemption is needed and the exemption list that P3.1 recorded is retired here rather than left to rot."
+    },
+    {
+      "key": "commands_unrunnable_from_the_root",
+      "law": "L4",
+      "metric": "manifest entries whose recorded command cannot be pasted into a shell at the repository root",
+      "measured_at_baseline": 43,
+      "max": 0,
+      "reach_by_phase": "P3.5",
+      "corpus": "the same 95 entries; a command counts as runnable only when the file or module it names resolves from this directory",
+      "can_fail_because": "at the baseline every one of the 95 entries named a path or a prose note that a reviewer could not run from the checkout root. Reached 0 at P3.5, and the frozen manifest entries this phase deliberately left alone moved with the single re-run rather than by editing.",
+      "exemptions": []
+    },
+    {
+      "key": "tracked_python_files_in_no_static_check_bucket",
+      "law": "L9",
+      "metric": "tracked *.py files whose bucket is not the one their top-level directory declares, counted from `files_outside_their_declaration`",
+      "measured_at_baseline": null,
+      "baseline_note": "no reading exists at the Phase 0 baseline, because the metric is a comparison against this row's own `bucket_expectations` and the row did not exist there. The first reading of the metric is this tree at P3.7 before any directory was declared: 107 -- every tracked file in it. `measured_at_phase` below records where it landed.",
+      "measured_at_phase": {
+        "P3.7": 0
+      },
+      "max": 0,
+      "reach_by_phase": "P3.7",
+      "corpus": "107 tracked *.py, each classified by two independent readings -- the target list CI hands to `mypy`, parsed out of `.github/workflows/ci.yml` so no second copy of it can go stale, and ruff's own inclusion log -- and then compared against this row's `bucket_expectations`. The snapshot prints `undeclared_directories`, `buckets_moving_from_their_declaration`, `uncovered_paths` and `tracked_not_admitted_by_ruff`, each a named list rather than a count.",
+      "can_fail_because": "measured on this tree: 73 files are type-checked (`python/quantrisk` 62 and `tools` 11, mypy's own reported count agreeing with the enumeration of both targets), 34 are reached by ruff alone. Delete the `tests` declaration and the metric is 34; move a file into a new directory, or make `scripts/` exist again, and it is named in `undeclared_directories`; drop `tools` from the CI command and `mypy_two_sided_agreement` goes false because the lane and the census stop agreeing. It was 107 -- every file in the tree -- on the first run of this row, before any directory had a declaration: the zero is a measured partition, not an absence.",
+      "exemptions": [],
+      "bucket_expectations": {
+        "python": {
+          "bucket": "mypy and ruff",
+          "why": "the destination package, and the one surface `mypy` has checked since Phase 1"
+        },
+        "tools": {
+          "bucket": "mypy and ruff",
+          "why": "D7's extension: the repository tools became a package at P3.4, and a type checker stopping at `python/quantrisk` left a migrated directory in no bucket at all. Four real errors came out of the first run over them."
+        },
+        "tests": {
+          "bucket": "ruff only",
+          "why": "L9 admits ruff-covered-already as a bucket. Type-checking the suite is a separate job with its own size: measured at P3.7, `uv run mypy tests/python` reports 48 errors in 10 files, and none of them is a bug in a test -- they are dict and attribute shapes mypy cannot pin through pytest fixtures. Declaring the bucket is what makes that a decision a reader can disagree with instead of a silence."
+        },
+        "benchmarks": {
+          "bucket": "ruff only",
+          "why": "Standalone benchmark entrypoints (such as benchmarks/shock_survival_bench.py) that orchestrate plotting and serialization over quantrisk.service; linted and formatted by ruff."
+        },
+        "examples": {
+          "bucket": "ruff only",
+          "why": "Reference integration adapters (Backtrader, TradingAgents, generic LLM trader) that call the zero-dependency pre-trade guard client; linted and formatted by ruff."
+        }
+      }
+    },
+    {
+      "key": "tracked_files_outside_the_formatter_corpus",
+      "law": "L10",
+      "metric": "the symmetric difference between the files `ruff format --check .` admits and the tracked `*.py`, `*.pyi` and `*.md` files, named in both directions",
+      "measured_at_baseline": null,
+      "baseline_note": "this metric is measurable at any revision and was never measured at the Phase 0 baseline, so no figure is claimed for it. The first reading is this tree at P3.7: 0 in both directions, with 226 files on each side and 112 further paths the formatter walks that are not of the three kinds.",
+      "measured_at_phase": {
+        "P3.7": 0
+      },
+      "max": 0,
+      "reach_by_phase": "P3.7",
+      "corpus": "the formatter's own inclusion log (`ruff format --check . --verbose`, the `Included path via` lines resolved against the checkout) set-differenced against `git ls-files '*.py' '*.pyi' '*.md'`. On this tree both sides are 226 -- 107 Python, 8 stubs, 111 Markdown -- and the log admits 112 further paths that are not Python or stubs, which is the fact `docs/integrity_audit.md` 62(d) had explained by machine.",
+      "can_fail_because": "the difference is computed from two enumerations that disagree by construction when either moves: `git status --porcelain -uall` shows the sweep's scratch files as untracked-and-not-ignored, the formatter walks them, and they appear in `walked_but_not_tracked` -- which is what the plant `formatter-census-sees-a-page-no-commit-declares` does, and the census guard rejects it. The other direction catches a tracked file Ruff has stopped walking, which is how an `exclude` entry silences a claim without a word changing.",
+      "exemptions": []
+    },
+    {
+      "key": "registry_parity_mismatch",
+      "law": "L5",
+      "metric": "symmetric difference between the registry's enumeration and the filesystem's declared tasks",
+      "measured_at_baseline": null,
+      "max": 0,
+      "reach_by_phase": "P3.1",
+      "corpus": "19 registry entries read by importing python/quantrisk/experiments/registry.py, against the tracked runnable units discovered by `git ls-files -- '*.py'` filtered to experiments/*/run.py and benchmarks/*/*.py; neither side calls the other",
+      "can_fail_because": "measured 0 at P3.1 with both enumerations printed; adding a runnable file without a registry entry, or an entry whose source has moved, makes the symmetric difference non-zero",
+      "exemptions": [],
+      "measured_at_phase": {
+        "P3.1": 0
+      },
+      "note": "unmeasurable at the Phase 0 baseline because the registry did not exist; the flag that let it be skipped was removed in the commit that made it measurable, which is the rule \u00a79 states for every may_be_unmeasured key"
+    },
+    {
+      "key": "runtime_reachability_gap",
+      "law": "N6",
+      "metric": "tracked Python files outside the package that the ast census calls `not_reachable` and that neither the import probe nor pytest's collection reaches",
+      "measured_at_baseline": null,
+      "baseline_note": "no instrument existed at the baseline, so no figure is claimed there. Phase 0 measured the question by hand at ed9db5a: thirteen files called dead, thirteen reached by the union of `importlib.import_module` and pytest's collection log, residual 0. That hand reading is what this row was written to replace.",
+      "max": 0,
+      "reach_by_phase": "V3 Phase 3 item 3",
+      "corpus": "the tracked *.py outside python/quantrisk whose class is `not_reachable` in the orphan_inventory reading; each is imported by name in one child interpreter and matched against `pytest --collect-only`'s node ids. The other direction -- a file the census calls dead that runtime does reach -- is printed by name in the reading (`ast_dead_but_runtime_reaches`) and is not counted here, because that disagreement is the finding this key exists for rather than a budget to stay under.",
+      "can_fail_because": "the residual is 0 today with all thirteen named as reached. A new tracked file that nothing imports and no collection reaches makes it 1; a broken instrument -- a failed control import, or a collection that reached no file at all -- yields no measurement instead of a zero, and this row carries no `may_be_unmeasured`, so the gate fails rather than skipping.",
+      "measured_at_phase": {
+        "V3-P3": 0
+      },
+      "exemptions": []
+    },
+    {
+      "key": "plants_not_rejected_by_their_guard",
+      "law": "L7",
+      "metric": "declared plants whose sweep verdict is not `caught`",
+      "measured_at_baseline": null,
+      "max": 0,
+      "reach_by_phase": "P3.2",
+      "corpus": "every declared plant, the count printed live by this file's own `plant_liveness` reading, which reads `-m quantrisk.verification.runner --list`, against the verdict the `mutation-census` lane writes from a detached worktree. The lane runs the sweep outside the checkout it evaluates and records every plant's status plus both `git status --porcelain` readings, so the runner that evaluates this key holds the evidence for it. A vantage that did not run the lane leaves the verdict absent and prints the precondition's absence rather than a proxy; the lint job is one of those vantages, and a zero there would be a claim about a census it did not take.",
+      "can_fail_because": "the verdict is produced on the runner that evaluates the key. A plant whose named guard stays green lands in `non_caught`; a verdict that stopped before every declared plant ran has `ran != declared`; a declaration that drifted from `runner --list` reddens the count comparison, which adds the declared environment-blind plants back before comparing, so a plant that is blind without being declared changes the same sum; and a checkout whose `git status --porcelain` moved while the sweep ran adds one. Each of the four is falsified by a forged verdict in `tests/python/test_mutation_suite.py`, and the lane's first run at V11's implementation tip printed `195/195 planted defects were rejected by their guard.`",
+      "exemptions": [],
+      "may_be_unmeasured": true,
+      "measured_at_phase": {
+        "P3.2": 0
+      },
+      "note": "P3.2 ran `-m quantrisk.verification.runner --all` on 32b76d5 and printed `172/172 planted defects were rejected by their guard.` with exit 0 and no non-caught status line; the instruments moved twice before that run, so the verdict also proves 23 re-keyed anchors fire rather than vanish. V11 reopened this vantage: the `mutation-census` lane runs the sweep in a detached worktree and this key is measured from its verdict there, while the lint vantage keeps `SKIP` with its reason."
+    },
+    {
+      "key": "installed_user_identity_mismatch",
+      "law": "L8",
+      "metric": "Phase 4 proof failures where an imported module resolves outside the clean virtual environment",
+      "measured_at_baseline": null,
+      "max": 0,
+      "reach_by_phase": "P4.1",
+      "corpus": "the json the `installed-surface` lane writes after it builds a wheel from the pushed tree, installs only that wheel into a fresh environment under `$RUNNER_TEMP`, and runs `-m tools.verify_installed_surface --python <that environment> --work <a neutral directory>`. The verdict carries the five readings the probe produces -- identity, registry parity of `run --list`, `validate`, one offline study and one refusal -- plus the environment root and the checkout, so the gate can tell an import that resolved inside the environment from one that resolved into the tree. A vantage that did not run the lane reports the precondition's absence rather than a proxy; the lint job is one of those vantages.",
+      "can_fail_because": "the proof is produced on the runner that evaluates the key. A reading missing from the verdict, an `identity.module` or `identity.prefix` naming the checkout, and a non-zero `exit_code` each add one; all three are falsified by a forged verdict in `tests/python/test_mutation_suite.py`. Before V12 this key was `None` on every runner, so a wheel whose import resolved into the working tree -- the editable-install shape L8 exists to catch -- would have shipped green.",
+      "exemptions": [],
+      "measured_at_phase": {
+        "P4.1": 0
+      },
+      "may_be_unmeasured": true
+    },
+    {
+      "key": "external_dependencies_added",
+      "law": "L12",
+      "metric": "dependency names in pyproject.toml that the declared set below does not name, plus the declared names the manifest no longer carries",
+      "measured_at_baseline": null,
+      "baseline_note": "the row was `external_spend_usd` and its value was the literal 0 returned by the collector -- a budget asserted by a policy file and echoed by the instrument, with nothing that could disagree. Phase 4's third audit found it; this row replaces it with the comparison.",
+      "max": 0,
+      "reach_by_phase": "continuously",
+      "corpus": "pyproject.toml [project].dependencies and every [project.optional-dependencies] group, read with tomllib and set-differenced against `declared_dependencies` here; [dependency-groups].dev is excluded by name as tooling rather than runtime need. The paid-call half of L12 has no static detector -- the only priced call the repository has, a FRED fetch, is out of scope -- so it stays a ledger reading rather than a number in this row.",
+      "can_fail_because": "the measured set is the same nine names the declaration holds, so the difference is empty today; adding `requests` to [project].dependencies, or removing a name the declaration still claims, makes it non-zero and the gate reddens. The plant `project-adds-a-dependency-the-declaration-does-not-name` proves the guard fires.",
+      "declared_dependencies": [
+        "PyPortfolioOpt",
+        "QuantLib",
+        "cvxpy",
+        "matplotlib",
+        "numpy",
+        "pandas",
+        "scikit-learn",
+        "scipy",
+        "statsmodels"
+      ],
+      "exemptions": []
+    },
+    {
+      "key": "lanes_documented_vs_executed_gap",
+      "law": "N3",
+      "metric": "the sum of the named disagreements between the lane contract's declaration and the two enumerations it is measured against: commands with no row, rows with no command in either enumeration, status/reference/claim mismatches, dev-only rows with no reason, duplicate rows, and commands the workflow runs that neither document claims",
+      "measured_at_baseline": null,
+      "baseline_note": "no contract file existed at the Phase 0 baseline, so no figure is claimed there. V3 Phase 5 recorded N3 as PARTIAL for exactly this absence, and §4 called it the largest gap the series left.",
+      "max": 0,
+      "reach_by_phase": "V4-01",
+      "corpus": "the json block of .github/lane_contract.md, the module-path and console invocations in docs/reproducibility.md and CONTRIBUTING.md, and every run: line of .github/workflows/ci.yml parsed as YAML. Both enumerations, their two differences, and each mismatch class are printed by name; a dev-only row must not appear in the executed set and must carry a non-empty reason; an executed row must name the job and step that actually contain the command.",
+      "can_fail_because": "a command the documents claim but no lane runs is allowed only as a declared dev-only row with a reason, and a command the workflow runs without either document claiming it is a defect in the other direction. Dropping a claimed CI step, changing a row's status to executed without a step, removing a reason, or editing a claimed_by list makes the sum non-zero. The plant that proves it removes a claimed step from ci.yml. An instrument that reads no document, no step or no contract row returns unavailable rather than zero, and this row carries no may_be_unmeasured, so the gate fails instead of skipping.",
+      "exemptions": []
+    },
+    {
+      "key": "with_extras_census_gap",
+      "law": "L8",
+      "metric": "the sum of the named disagreements between benchmarks/suite/results/suite_run.json and the registry, plus the artifact's own totals disagreeing with the member list they describe: registry tasks the artifact omits, members the artifact carries and the registry does not declare, duplicate member keys, members whose status is not `passed`, and totals that do not count the members beside them",
+      "measured_at_baseline": null,
+      "baseline_note": "the artifact existed at the V4-06 baseline but nothing compared it with the registry, so no figure is claimed before this unit. The `19/19 executed and passed` line was a benchmark-job log line, not a reading with its own output.",
+      "max": 0,
+      "reach_by_phase": "V4-06",
+      "corpus": "benchmarks/suite/results/suite_run.json, which the benchmark job rewrites on every run and uploads as an artifact: its member `key` set is compared with the registry's task ids in both directions, every member's `status` with `passed`, and `totals.members`/`passed`/`failed`/`skipped` with the member list they describe.",
+      "can_fail_because": "a job that writes eighteen members while the registry declares nineteen, an artifact carrying a member the registry does not declare, a duplicate key, a member whose status is `failed` or `skipped`, or a totals block that counts a different number than the list beside it all make the sum non-zero. The plant rewrites `\"members\": 19` to `\"members\": 18` in the artifact. An absent artifact returns unavailable rather than zero, and this row carries no may_be_unmeasured, so the gate fails instead of skipping.",
+      "exemptions": []
+    },
+    {
+      "key": "docs_rederivation_gap",
+      "law": "V3 §5 / §7.5",
+      "metric": "the sum of named disagreements between the five living documents and the artifacts that own their printed counts: a document absent from the tree, a claim that no longer appears in the declared form, a printed value that differs from the re-derived value, a document that re-derived no claim, and a suite artifact whose member count disagrees with the registry",
+      "measured_at_baseline": null,
+      "baseline_note": "the five documents were policed by pytest guards at the V4-07 baseline, but no named CI lane read them and no reading printed its own verdict, so no figure is claimed before this unit. V3 §4 item 5 records the row as paid only where a claim moved.",
+      "max": 0,
+      "reach_by_phase": "V4-07",
+      "corpus": "the five living documents enumerated by CONTRIBUTING.md's regeneration paragraph (README.md, docs/reproducibility.md, docs/validation_matrix.md, docs/interview_defense.md and paper/technical_report.tex), read in full, against four values re-derived from benchmarks/suite/results/suite_run.json, the registry, the runner's own --list and evidence/manifest.json. The source is read rather than rendered, so tools.build_report stays dev-only.",
+      "can_fail_because": "a document that transcribes a superseded number instead of re-deriving it, a claim sentence that disappears, one of the five documents going missing, or the suite artifact and the registry disagreeing all make the sum non-zero. The plant rewrites `all 19 members` to `all 18 members` in docs/validation_matrix.md. An absent artifact returns unavailable rather than zero, and this row carries no may_be_unmeasured, so the gate fails instead of skipping.",
+      "exemptions": []
+    },
+    {
+      "key": "artifact_revision_gap",
+      "law": "V5 §5 F4 / V7 H1",
+      "metric": "the number of refusals in the suite artifact's own revision claim: a git_commit that is not a hexadecimal revision, a revision that names no commit in a clone deep enough to decide, a provenance sentence that does not name the revision or the binary stamp beside it, a revision other than the tip that the artifact does not attribute to a dirty tree with the paths that made it dirty, a policy asset that declares no usable pinned_revision, and a committed artifact whose revision differs from that pin. A depth-1 checkout prints the object check as skipped rather than failing on a fact it cannot establish; the provenance, dirty-tree and pin refusals still fire there. The pin refusal applies only to the committed vantage: a fresh artifact naming the tip of the run that wrote it is the CI upload, not a re-freeze",
+      "measured_at_baseline": 0,
+      "baseline_note": "the committed artifact names 17df062040b8 while the tip is 9e35c9c; it attributes the difference to 21 uncommitted paths, all of them results the suite itself wrote. Run 42554133271's fresh artifact named 9e35c9cd6060. Both readings printed gap: 0 because no reading compared either revision with the tip being verified.",
+      "max": 0,
+      "reach_by_phase": "V5-02 / V7-01",
+      "corpus": "benchmarks/suite/results/suite_run.json, read in full: repository.git_commit, repository.binary_git_commit, repository.provenance, repository.working_tree_dirty and repository.uncommitted_paths, compared with `git rev-parse HEAD`, `git rev-parse --is-shallow-repository` and `git cat-file -e <revision>^{commit}` in this checkout, and with this row's own pinned_revision. The lint job reads the committed file; the benchmark job reads the one its own run wrote. Both sides of the pin declaration are compared: the artifact's revision against this row, and the absence or corruption of this row's declaration against a refusal rather than a zero.",
+      "can_fail_because": "a git_commit edited to a revision this repository does not hold, a provenance sentence that stops naming the revision, or a revision other than the tip with no dirty-tree attribution all make the sum non-zero. The plant rewrites `\"git_commit\": \"17df062040b8\"` to `\"git_commit\": \"deadbeefdead\"`, which both removes the revision from the repository and leaves the provenance naming a different one. Run 42604294221 measured the shallow-clone case rather than a defect: its depth-1 lint checkout printed `gap: 1` until the object check learned to report `skipped` instead of inventing an absence, and that reading is why the field exists. An absent artifact returns unavailable rather than zero, and this row carries no may_be_unmeasured, so the gate fails instead of skipping. V7 H1 extends the same refusal to the pin: a committed artifact rewritten to another real commit with a self-consistent provenance still differs from pinned_revision, and a policy asset whose pin is edited to a different value or loses the declaration also reddens. tests/python/test_artifact_metadata.py holds the forged-input proofs for both directions rather than asserting the number in prose.",
+      "pinned_revision": "17df062040b8",
+      "pinned_revision_why": "V6 G3 pinned the committed suite artifact to the historical run at this revision (binary stamp af7595749188) and declared that only the CI upload moves with the tip. V7 H1 makes that written decision checkable: a file cannot carry the SHA of the commit that contains it, so the committed artifact necessarily has matches_tip false and the pin check necessarily applies; the fresh artifact the benchmark job writes names the tip of the run that wrote it and is exempt. Changing either this declaration or the artifact without a declared re-run now fails a reading instead of only contradicting prose.",
+      "exemptions": []
+    }
+  ],
+  "notes": [
+    {
+      "id": "no-run-trap",
+      "text": "uv run python -m tools.run_benchmark_suite --no-run exits 0 and rewrites tracked aggregates as a side effect. At the baseline it dirtied three paths (benchmarks/suite/results/suite_headline.csv, suite_run.json, suite_summary.md) and the manifest verifier exited 1 on two of them. The rule is to restore exactly the paths `git status --porcelain` names, by name, and re-run the verifier.",
+      "why_it_is_here": "a ceiling that measures the tree after this command without restoring it would certify a dirty tree as green."
+    },
+    {
+      "id": "formatter-corpus-includes-prose",
+      "text": "ruff 0.16.9's formatter traverses Markdown as well as Python: `ruff format --check .` printed 204 at 7d4f656 in a detached export and 203 at b2dda33, and the difference is one committed .md file, not one machine. The tracked corpus behind the number is 86 .py + 8 .pyi + 110 .md.",
+      "why_it_is_here": "the lane re-derives documents constantly, so this count moves without any code changing. Finding V2-05; the collector's ruff admission log is the instrument that names the corpus instead of a terminal line."
+    },
+    {
+      "id": "collector-is-dev-only",
+      "text": "tools/ is not packaged: wheel.packages stays python/quantrisk (D1). Nothing in python/quantrisk may import tools/, and the two-sided registry test of L5 must not read this file's source.",
+      "why_it_is_here": "so that a refactor instrument cannot become part of the shipped surface it is measuring."
+    }
+  ],
+  "declared_movements": [
+    {
+      "id": "artifact-self-reference",
+      "leaf_pattern": "^artifact$",
+      "law": "D3-prime / L5",
+      "reason": "an artifact names the file that produced it, and Phase 3.3 and P3.4 moved those files into the package. The field is provenance, not a measurement: the numbers in the same document are compared individually."
+    },
+    {
+      "id": "provenance-source-field",
+      "leaf_pattern": "^(book|published_scenario_bound)\\.source$",
+      "law": "V2-20 adjudicated option (i)",
+      "reason": "the `<path>:<symbol>` strings that name where a shared book or scenario comes from are re-expressed as `<task>:<symbol>` registry references, which is what lets them be re-derived once instead of going stale one move at a time."
+    },
+    {
+      "id": "provenance-procedure-citation",
+      "leaf_pattern": "^procedure\\.(shared_with|books|reused_from\\[\\d+\\])$",
+      "law": "V2-20 adjudicated option (i)",
+      "reason": "a study's account of whose machinery it reuses cites sibling studies by path; the citation follows the registry spelling."
+    },
+    {
+      "id": "provenance-control-citation",
+      "leaf_pattern": "^controls\\.(control|machinery_equality_with_v150_and_v160)$",
+      "law": "V2-20 adjudicated option (i)",
+      "reason": "the control row names the module whose verifier was re-run, and that module moved."
+    },
+    {
+      "id": "figure-status-landing-path",
+      "leaf_pattern": "^figure_status$",
+      "law": "K2",
+      "reason": "a derived string quoting where a figure landed; it moves only when the run was given an `--out` root, and an in-place re-run leaves it where the committed artifact says it is."
+    },
+    {
+      "id": "csv-landing-path",
+      "leaf_pattern": "^csv$",
+      "law": "K2",
+      "reason": "the companion of figure_status: the published CSV path as the run saw it. Under `--out` it names the temporary root; in place it is unchanged."
+    },
+    {
+      "id": "release-metadata-version-fields",
+      "leaf_pattern": "^(oracles|oracle)\\.versions\\.quantrisk$|^our_side\\.version$",
+      "law": "V2-23 closed by declaration",
+      "reason": "four artifacts record the package version outside the `environment` block, so their content digest moves on a version bump with no number in the study changing. Adjudicated here rather than by restructuring four producers: the waiver lives in this file, and `tools/inventory_orphan_code.py` keeps printing the same content view for every other field."
+    },
+    {
+      "id": "suite-aggregate-is-a-record-of-the-run",
+      "leaf_pattern": ".*",
+      "categories": [
+        "suite_aggregate"
+      ],
+      "law": "K4 / D5",
+      "reason": "the three aggregates under benchmarks/suite/results/ are a record of one execution: each member line carries the command and artifact path that produced it. Their measured values are read out of the member artifacts, which are compared leaf by leaf above; nothing in this category is a result."
+    }
+  ]
+}

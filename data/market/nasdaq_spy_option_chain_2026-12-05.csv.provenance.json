@@ -1,0 +1,29 @@
+{
+  "source": "Nasdaq public delayed option chain (api.nasdaq.com)",
+  "url": "https://api.nasdaq.com/api/quote/SPY/option-chain?assetclass=etf&limit=2500",
+  "series_id": "SPY option chain",
+  "retrieved_at_utc": "2026-12-05T09:17:31+00:00",
+  "sha256": "55477c5a9bed1a896cef64479ba09b1c59c4a18e967523eafa18ccc3e6db820f",
+  "bytes": 76940,
+  "license": "Nasdaq public website data; delayed quotes, informational use",
+  "request_policy": "",
+  "note": "cleaned subset: two-sided quotes only, strike within 20% of spot, open interest >= 10, relative spread <= 0.5, every expiry with at least 24 surviving quotes; rows sorted by expiry, type, strike. The source lists only the nearest expiries, so this is a short-dated term structure, not a full listed curve.",
+  "extra": {
+    "as_of": "2026-12-05",
+    "spot": 728.14,
+    "raw_sha256": "a09eac0b1395d63a55706b467173cafa8625739a217bf9653037056f4ea90dfa",
+    "raw_bytes": 902106,
+    "quotes_kept": 1266,
+    "expiries": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-24",
+      "2026-12-31"
+    ],
+    "tenor_days_min": 9,
+    "tenor_days_max": 26
+  }
+}

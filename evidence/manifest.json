@@ -1,0 +1,1007 @@
+{
+  "schema": "quantrisk-evidence-manifest/1",
+  "generated_utc": "2026-12-06T10:37:39+00:00",
+  "generated_by_command": "uv run python -m tools.build_evidence_manifest",
+  "purpose": "Frozen SHA-256 over every artifact a README or paper number traces to, with the command that produced it. Regenerate with the command above; verify with tools/verify_evidence_manifest.py.",
+  "repository": {
+    "git_commit": "77b9b2618cee2a3ae6251c0efbe0f071537757a8",
+    "git_describe": "v2.0.0",
+    "working_tree_dirty": false,
+    "uncommitted_paths": []
+  },
+  "environment": {
+    "quantrisk_version": "2.0.0",
+    "git_commit_at_run": "77b9b2618cee",
+    "binary_git_commit": "453f04886199",
+    "provenance": "the working tree is clean at 77b9b2618cee but the extension binary was configured at 453f04886199; rebuild (uv pip install -e .) before trusting numbers that depend on C++ sources",
+    "python_platform": "macOS-27.2.1-arm64-arm-64bit",
+    "cpp_compiler": "AppleClang 21.0.0.21000401",
+    "cpp_arch": "arm64",
+    "packages": {
+      "python": "3.12.14",
+      "quantrisk": "2.0.0",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "pandas": "3.0.6",
+      "matplotlib": "3.11.2",
+      "QuantLib": "1.43",
+      "PyPortfolioOpt": "1.6.0",
+      "cvxpy": "1.9.3",
+      "osqp": "1.1.3",
+      "scikit-learn": "1.9.1",
+      "statsmodels": "0.15.0"
+    }
+  },
+  "categories": {
+    "correctness_benchmark": "comparison against an independent implementation, run live",
+    "performance_benchmark": "measured throughput and runtime on one machine",
+    "statistical_experiment": "a distributional or convergence claim checked over many random trials",
+    "suite_aggregate": "the suite's own roll-up, which is the artifact a published count is read from",
+    "offline_fixture": "a real response from a public source, with its own provenance sidecar"
+  },
+  "artifacts": [
+    {
+      "path": "benchmarks/quantlib/results/monte_carlo_validation.csv",
+      "category": "correctness_benchmark",
+      "sha256": "5b48decd9d6f3659513fdca896b3fa9e3e04a2dd2a63423f0eb5c1f31527df7e",
+      "content_sha256": "47a37014def6c00212187b8738abbeb744d1269d1ddfa2913324ae9dd9005653",
+      "bytes": 68261,
+      "generated_by_command": "uv run python -m quantrisk.benchmarks.quantlib.monte_carlo_validation",
+      "generated_utc": "2026-10-24T03:08:26+00:00",
+      "command_recorded_in": "benchmarks/quantlib/results/monte_carlo_validation.json"
+    },
+    {
+      "path": "benchmarks/quantlib/results/monte_carlo_validation.json",
+      "category": "correctness_benchmark",
+      "sha256": "d2842cb1b6d841b08821fc2cbed9552310bcac6b84bfa768ce4d451545b3a078",
+      "content_sha256": "f1947d04faa9766bf24476ac167f0a376085187076cfd49cde08493a1c9b2cf2",
+      "bytes": 2809,
+      "generated_by_command": "uv run python -m quantrisk.benchmarks.quantlib.monte_carlo_validation",
+      "generated_utc": "2026-10-24T03:08:26+00:00",
+      "command_recorded_in": "benchmarks/quantlib/results/monte_carlo_validation.json"
+    },
+    {
+      "path": "benchmarks/quantlib/results/path_dependent_vs_quantlib.csv",
+      "category": "correctness_benchmark",
+      "sha256": "426680b4267bdea39eca564961a993e9a66850277c24dd102e00f8c491f29fda",
+      "content_sha256": "f20375d9dd56b7d515203336064c4359b5279d642dac24f388449f4f69cd8eca",
+      "bytes": 6478,
+      "generated_by_command": "uv run python -m quantrisk.benchmarks.quantlib.monte_carlo_validation",
+      "generated_utc": "2026-10-24T03:08:26+00:00",
+      "command_recorded_in": "benchmarks/quantlib/results/monte_carlo_validation.json"
+    },
+    {
+      "path": "benchmarks/quantlib/results/path_dependent_vs_quantlib.json",
+      "category": "correctness_benchmark",
+      "sha256": "4695ec5027c6470aec30e4659ec1d06c16c2d65893d3b382ca2ace2c30da41c6",
+      "content_sha256": "c5fac735e2f835d2cb24a44f6306a6caca5534af7c5718c948b1a17ec06679fa",
+      "bytes": 2568,
+      "generated_by_command": "uv run python -m quantrisk.benchmarks.quantlib.path_dependent_validation",
+      "generated_utc": "2026-10-24T03:08:50+00:00",
+      "command_recorded_in": "benchmarks/quantlib/results/path_dependent_vs_quantlib.json"
+    },
+    {
+      "path": "benchmarks/quantlib/results/pricing_vs_quantlib.csv",
+      "category": "correctness_benchmark",
+      "sha256": "5afc4db2f2d32882acecf832a5a3eade5dd1e2564c6df7706d586ad88d0babd8",
+      "content_sha256": "433a428d1f23132648dfd8292813535c8df0cdff0925ae325e7d4872210e49d5",
+      "bytes": 3891484,
+      "generated_by_command": "uv run python -m quantrisk.benchmarks.quantlib.monte_carlo_validation",
+      "generated_utc": "2026-10-24T03:08:26+00:00",
+      "command_recorded_in": "benchmarks/quantlib/results/monte_carlo_validation.json"
+    },
+    {
+      "path": "benchmarks/quantlib/results/pricing_vs_quantlib.json",
+      "category": "correctness_benchmark",
+      "sha256": "1219b5ac51d759b9109c8263a9ba088a431817dfe7b606acc096bc2c323e648c",
+      "content_sha256": "dc9c47c5ccfb717ed0404fb0f4f0bb7ad3dc4e86eab514791614b8a45b712ad4",
+      "bytes": 3506,
+      "generated_by_command": "uv run python -m quantrisk.benchmarks.quantlib.pricing_validation",
+      "generated_utc": "2026-10-24T03:08:23+00:00",
+      "command_recorded_in": "benchmarks/quantlib/results/pricing_vs_quantlib.json"
+    },
+    {
+      "path": "benchmarks/pyportfolioopt/results/optimisation_vs_oracles.csv",
+      "category": "correctness_benchmark",
+      "sha256": "c380198f432eec1c5f0426b670b68077e42412b6ef11a8188e77c03b3d0477a6",
+      "content_sha256": "89aea79afe255f07dd3be3fafc089cbda71008172f1666a58a11189dd0bf3938",
+      "bytes": 79615,
+      "generated_by_command": "uv run python -m quantrisk.benchmarks.pyportfolioopt.optimisation_validation",
+      "generated_utc": "2026-10-24T03:08:56+00:00",
+      "command_recorded_in": "benchmarks/pyportfolioopt/results/optimisation_vs_oracles.json"
+    },
+    {
+      "path": "benchmarks/pyportfolioopt/results/optimisation_vs_oracles.json",
+      "category": "correctness_benchmark",
+      "sha256": "0c1abbdbd92f3ccf16569c61cf0865dbfb5d519d8bd4cdab1653698518466446",
+      "content_sha256": "430edde6d2cef431498e94a10744062ed1b7d72164b504a635619ddbc062c1e1",
+      "bytes": 6857,
+      "generated_by_command": "uv run python -m quantrisk.benchmarks.pyportfolioopt.optimisation_validation",
+      "generated_utc": "2026-10-24T03:08:56+00:00",
+      "command_recorded_in": "benchmarks/pyportfolioopt/results/optimisation_vs_oracles.json"
+    },
+    {
+      "path": "benchmarks/performance/results/monte_carlo_speed.json",
+      "category": "performance_benchmark",
+      "sha256": "8b4d83bd6d0c83a03cf7e06b045938d39e0d205eff9eadb286ed5a06343e8241",
+      "content_sha256": "f8565e70516c3624d4acb0f3d49c705a9c07d0d5b29e4b33b31d4926387ef812",
+      "bytes": 4498,
+      "generated_by_command": "uv run python -m quantrisk.benchmarks.performance.monte_carlo_speed",
+      "generated_utc": "2026-10-24T03:08:57+00:00",
+      "command_recorded_in": "benchmarks/performance/results/monte_carlo_speed.json"
+    },
+    {
+      "path": "experiments/pricing_validation/results/greeks_by_moneyness.csv",
+      "category": "statistical_experiment",
+      "sha256": "6a456538509586803beada0174cdf41eb9c0921a77124e857506d65681bbd4a4",
+      "content_sha256": "61403cf1b6b206f330cc2b214727d2845b576bfa5992cfd64f9daf94e2ca8404",
+      "bytes": 3742,
+      "generated_by_command": "uv run python -m quantrisk.experiments.pricing_validation",
+      "generated_utc": "2026-10-24T03:08:58+00:00",
+      "command_recorded_in": "experiments/pricing_validation/results/summary.json"
+    },
+    {
+      "path": "experiments/pricing_validation/results/greeks_vs_moneyness.png",
+      "category": "statistical_experiment",
+      "sha256": "20c815df2e2d311e58bb9b3f8324a2fb71e2c5dce76886d2c5b5040f2852ddae",
+      "content_sha256": null,
+      "bytes": 31357,
+      "generated_by_command": "uv run python -m quantrisk.experiments.pricing_validation",
+      "generated_utc": "2026-10-24T03:08:58+00:00",
+      "command_recorded_in": "experiments/pricing_validation/results/summary.json"
+    },
+    {
+      "path": "experiments/pricing_validation/results/lattice_convergence.csv",
+      "category": "statistical_experiment",
+      "sha256": "bd228143294208abe8dbbf6d170e41add1fd009b8819ee80c7998e845d39c28e",
+      "content_sha256": "5a3ec2ad06f29d23758deec9830e5c45ec5e31b735d4d0246ba582178c53c399",
+      "bytes": 4450,
+      "generated_by_command": "uv run python -m quantrisk.experiments.pricing_validation",
+      "generated_utc": "2026-10-24T03:08:58+00:00",
+      "command_recorded_in": "experiments/pricing_validation/results/summary.json"
+    },
+    {
+      "path": "experiments/pricing_validation/results/lattice_convergence.png",
+      "category": "statistical_experiment",
+      "sha256": "1cf47761a4930cc73acd00992043ed592fb7017fe3231f9fa92d924f8fd1cf80",
+      "content_sha256": null,
+      "bytes": 77385,
+      "generated_by_command": "uv run python -m quantrisk.experiments.pricing_validation",
+      "generated_utc": "2026-10-24T03:08:58+00:00",
+      "command_recorded_in": "experiments/pricing_validation/results/summary.json"
+    },
+    {
+      "path": "experiments/pricing_validation/results/price_vs_maturity.png",
+      "category": "statistical_experiment",
+      "sha256": "7e772aa4f79f454626d6d9b0dd86c68a8a6145dea5c3306a1c8e9ae5da19a89e",
+      "content_sha256": null,
+      "bytes": 33205,
+      "generated_by_command": "uv run python -m quantrisk.experiments.pricing_validation",
+      "generated_utc": "2026-10-24T03:08:58+00:00",
+      "command_recorded_in": "experiments/pricing_validation/results/summary.json"
+    },
+    {
+      "path": "experiments/pricing_validation/results/price_vs_rate.png",
+      "category": "statistical_experiment",
+      "sha256": "233af94a4e0b881b3f2c5ca6d739f7979b9ccdbd52959cc47e6a5c133d616b45",
+      "content_sha256": null,
+      "bytes": 39412,
+      "generated_by_command": "uv run python -m quantrisk.experiments.pricing_validation",
+      "generated_utc": "2026-10-24T03:08:58+00:00",
+      "command_recorded_in": "experiments/pricing_validation/results/summary.json"
+    },
+    {
+      "path": "experiments/pricing_validation/results/price_vs_strike.png",
+      "category": "statistical_experiment",
+      "sha256": "6eeb06537bfd080b2cf541009e01820bf29fff035b2fcfe26c2bc4bcc9ea888d",
+      "content_sha256": null,
+      "bytes": 36799,
+      "generated_by_command": "uv run python -m quantrisk.experiments.pricing_validation",
+      "generated_utc": "2026-10-24T03:08:58+00:00",
+      "command_recorded_in": "experiments/pricing_validation/results/summary.json"
+    },
+    {
+      "path": "experiments/pricing_validation/results/price_vs_volatility.png",
+      "category": "statistical_experiment",
+      "sha256": "a2e818ae1d7b5bf5d45b8f8c095a81e4845f31ff75b0a21c218db8c8e8f3e844",
+      "content_sha256": null,
+      "bytes": 42708,
+      "generated_by_command": "uv run python -m quantrisk.experiments.pricing_validation",
+      "generated_utc": "2026-10-24T03:08:58+00:00",
+      "command_recorded_in": "experiments/pricing_validation/results/summary.json"
+    },
+    {
+      "path": "experiments/pricing_validation/results/pricing_grid.csv",
+      "category": "statistical_experiment",
+      "sha256": "bf05cc80c0dac941ad290071b9ba881314456fd76ff65e1af3d2ea282a17263c",
+      "content_sha256": "58f5026861303f0716264aa207a2a5dab6b845c378eb32509c06b56e1b4b3305",
+      "bytes": 10734,
+      "generated_by_command": "uv run python -m quantrisk.experiments.pricing_validation",
+      "generated_utc": "2026-10-24T03:08:58+00:00",
+      "command_recorded_in": "experiments/pricing_validation/results/summary.json"
+    },
+    {
+      "path": "experiments/pricing_validation/results/summary.json",
+      "category": "statistical_experiment",
+      "sha256": "e1135bdc07f54d32466e29a7eebd7a0aee4af59f54f7308032e72bfe6fbc36e8",
+      "content_sha256": "ef5347979f4c0ba5762549f83c423a52dd90321177724c52c755485cc481eed0",
+      "bytes": 5316,
+      "generated_by_command": "uv run python -m quantrisk.experiments.pricing_validation",
+      "generated_utc": "2026-10-24T03:08:58+00:00",
+      "command_recorded_in": "experiments/pricing_validation/results/summary.json"
+    },
+    {
+      "path": "experiments/monte_carlo_convergence/results/convergence.csv",
+      "category": "statistical_experiment",
+      "sha256": "430281a8cc6c5c648fb9c727fc1c3a332c9685c4d9f9e540184620fc9fc86e8e",
+      "content_sha256": "99111edfeea8d37a67ea107eac70486db62c6576e9a41cdcd43239c4d17eb3d8",
+      "bytes": 4523,
+      "generated_by_command": "uv run python -m quantrisk.experiments.monte_carlo_convergence",
+      "generated_utc": "2026-10-24T03:09:03+00:00",
+      "command_recorded_in": "experiments/monte_carlo_convergence/results/summary.json"
+    },
+    {
+      "path": "experiments/monte_carlo_convergence/results/convergence_slope.png",
+      "category": "statistical_experiment",
+      "sha256": "cdbe4a20bfc3f96cbe535856bc5976b8e386d2ae02930b0363872a5f67837fa9",
+      "content_sha256": null,
+      "bytes": 66850,
+      "generated_by_command": "uv run python -m quantrisk.experiments.monte_carlo_convergence",
+      "generated_utc": "2026-10-24T03:09:03+00:00",
+      "command_recorded_in": "experiments/monte_carlo_convergence/results/summary.json"
+    },
+    {
+      "path": "experiments/monte_carlo_convergence/results/coverage.csv",
+      "category": "statistical_experiment",
+      "sha256": "3a16407caf5427827f0354b62b7c3598a3085cca5d2a1b541db0ee58c1dd1502",
+      "content_sha256": "4ac6926cd69957ffc502715c69b0d30664be109ea041d9938fc51dbf83df77bf",
+      "bytes": 702,
+      "generated_by_command": "uv run python -m quantrisk.experiments.monte_carlo_convergence",
+      "generated_utc": "2026-10-24T03:09:03+00:00",
+      "command_recorded_in": "experiments/monte_carlo_convergence/results/summary.json"
+    },
+    {
+      "path": "experiments/monte_carlo_convergence/results/se_versus_error.png",
+      "category": "statistical_experiment",
+      "sha256": "64154a4b4409cbe20f7d326b9c3af0af27a6afb6b2855b438e43e9d59a05116d",
+      "content_sha256": null,
+      "bytes": 41391,
+      "generated_by_command": "uv run python -m quantrisk.experiments.monte_carlo_convergence",
+      "generated_utc": "2026-10-24T03:09:03+00:00",
+      "command_recorded_in": "experiments/monte_carlo_convergence/results/summary.json"
+    },
+    {
+      "path": "experiments/monte_carlo_convergence/results/summary.json",
+      "category": "statistical_experiment",
+      "sha256": "77e012f723747ed3957eb4a03d0581d78129ed36af4d84557b6aba3f4349f152",
+      "content_sha256": "37073e3a0b32906fb22ed29d440f1c1061d9e9b3bf1bbb32a702fc1404260e68",
+      "bytes": 8668,
+      "generated_by_command": "uv run python -m quantrisk.experiments.monte_carlo_convergence",
+      "generated_utc": "2026-10-24T03:09:03+00:00",
+      "command_recorded_in": "experiments/monte_carlo_convergence/results/summary.json"
+    },
+    {
+      "path": "experiments/monte_carlo_convergence/results/z_scores.csv",
+      "category": "statistical_experiment",
+      "sha256": "12979935ecf785907f0ced49237447b2eacbe1fa29b723d1f5ce0d8fffe70671",
+      "content_sha256": "1013ee8dd4cc2f9c053816ac56689856498a24c7ea74cd9c37504f86c0b9b1fa",
+      "bytes": 486,
+      "generated_by_command": "uv run python -m quantrisk.experiments.monte_carlo_convergence",
+      "generated_utc": "2026-10-24T03:09:03+00:00",
+      "command_recorded_in": "experiments/monte_carlo_convergence/results/summary.json"
+    },
+    {
+      "path": "experiments/variance_reduction/results/realised_error.csv",
+      "category": "statistical_experiment",
+      "sha256": "56edcc2a682dbf5b376567159317e36c3e017fd843c633e57ab7c234918bcacc",
+      "content_sha256": "98c6119d85cbd4e2c343e7f311147a5b07970af056922513c994bdb51432df3d",
+      "bytes": 2849,
+      "generated_by_command": "uv run python -m quantrisk.experiments.variance_reduction",
+      "generated_utc": "2026-10-24T03:09:05+00:00",
+      "command_recorded_in": "experiments/variance_reduction/results/summary.json"
+    },
+    {
+      "path": "experiments/variance_reduction/results/standard_error_by_method.png",
+      "category": "statistical_experiment",
+      "sha256": "be1e346ba57154a040bea2db6b37e6dcee72964edd698233a12636441e7cc6ee",
+      "content_sha256": null,
+      "bytes": 47936,
+      "generated_by_command": "uv run python -m quantrisk.experiments.variance_reduction",
+      "generated_utc": "2026-10-24T03:09:05+00:00",
+      "command_recorded_in": "experiments/variance_reduction/results/summary.json"
+    },
+    {
+      "path": "experiments/variance_reduction/results/summary.json",
+      "category": "statistical_experiment",
+      "sha256": "8cbac14ea5b6e47d9bfacc346bf305917a98491e64de87f6bf22baad4c26121d",
+      "content_sha256": "0fc80889d4bf89ae7da2aef7e88d05e0b99da93a514d3a98f5034e5317539d4c",
+      "bytes": 4940,
+      "generated_by_command": "uv run python -m quantrisk.experiments.variance_reduction",
+      "generated_utc": "2026-10-24T03:09:05+00:00",
+      "command_recorded_in": "experiments/variance_reduction/results/summary.json"
+    },
+    {
+      "path": "experiments/variance_reduction/results/variance_by_method.csv",
+      "category": "statistical_experiment",
+      "sha256": "e51ca0c610758b0e3c87d82bcb8d02d75400d86379461c7bdbe855b06dd0b5e4",
+      "content_sha256": "ade16162f90a29ea703426ea86b080f48a241fd94fda3dc3a8a62b4d9db1806c",
+      "bytes": 3711,
+      "generated_by_command": "uv run python -m quantrisk.experiments.variance_reduction",
+      "generated_utc": "2026-10-24T03:09:05+00:00",
+      "command_recorded_in": "experiments/variance_reduction/results/summary.json"
+    },
+    {
+      "path": "experiments/var_backtesting/results/bootstrap_coverage.csv",
+      "category": "statistical_experiment",
+      "sha256": "586b13cf622d1d8e0c5b376f041d2a9b7e3aed2877900980070fc596aca4f85b",
+      "content_sha256": "4df47956795aed806c14d66032887c77de521f35083884f20cdef3e0ece943e7",
+      "bytes": 781,
+      "generated_by_command": "uv run python -m quantrisk.experiments.var_backtesting",
+      "generated_utc": "2026-10-24T03:09:34+00:00",
+      "command_recorded_in": "experiments/var_backtesting/results/var_backtesting_validation.json"
+    },
+    {
+      "path": "experiments/var_backtesting/results/coverage_test_size_power.csv",
+      "category": "statistical_experiment",
+      "sha256": "177e967e8ba55faae8ef4f2f0bcb8828fcfab59b2bbe9062efcf70803e38d8e1",
+      "content_sha256": "c11bbb7c934d200b76fb7723c47261cc0c604dfd67eed43688016247ff9424e7",
+      "bytes": 3041,
+      "generated_by_command": "uv run python -m quantrisk.experiments.var_backtesting",
+      "generated_utc": "2026-10-24T03:09:34+00:00",
+      "command_recorded_in": "experiments/var_backtesting/results/var_backtesting_validation.json"
+    },
+    {
+      "path": "experiments/var_backtesting/results/estimator_convergence.csv",
+      "category": "statistical_experiment",
+      "sha256": "5f66fea4f0f7fcac71c8c5713de870e8f01111fdcbaa21a2d8c669c231d33133",
+      "content_sha256": "ef0e1f6be3f4fb89b6d6f966342b3940f4e7e6440de0705019cdf3514563a676",
+      "bytes": 11530,
+      "generated_by_command": "uv run python -m quantrisk.experiments.var_backtesting",
+      "generated_utc": "2026-10-24T03:09:34+00:00",
+      "command_recorded_in": "experiments/var_backtesting/results/var_backtesting_validation.json"
+    },
+    {
+      "path": "experiments/var_backtesting/results/estimator_convergence.png",
+      "category": "statistical_experiment",
+      "sha256": "737b9cb14c76159a3afade7405a23f8ff839cac6c808d46829a957b97fb4ef30",
+      "content_sha256": null,
+      "bytes": 42874,
+      "generated_by_command": "uv run python -m quantrisk.experiments.var_backtesting",
+      "generated_utc": "2026-10-24T03:09:34+00:00",
+      "command_recorded_in": "experiments/var_backtesting/results/var_backtesting_validation.json"
+    },
+    {
+      "path": "experiments/var_backtesting/results/pvalue_uniformity.png",
+      "category": "statistical_experiment",
+      "sha256": "8396bfd6aab70d78ed98a2051724b16905c802309745f89284ac936c84780db7",
+      "content_sha256": null,
+      "bytes": 50304,
+      "generated_by_command": "uv run python -m quantrisk.experiments.var_backtesting",
+      "generated_utc": "2026-10-24T03:09:34+00:00",
+      "command_recorded_in": "experiments/var_backtesting/results/var_backtesting_validation.json"
+    },
+    {
+      "path": "experiments/var_backtesting/results/var_backtesting_validation.json",
+      "category": "statistical_experiment",
+      "sha256": "5748299de01c7c90592e06737b9386d4447668f970d90d08966a4d19f722e3a8",
+      "content_sha256": "b3575bf56ea0894402dd4b7d5d5bc12260baabaca3e195a51ba976552c7312af",
+      "bytes": 7278,
+      "generated_by_command": "uv run python -m quantrisk.experiments.var_backtesting",
+      "generated_utc": "2026-10-24T03:09:34+00:00",
+      "command_recorded_in": "experiments/var_backtesting/results/var_backtesting_validation.json"
+    },
+    {
+      "path": "experiments/portfolio_optimization/results/estimator_cost_by_window.png",
+      "category": "statistical_experiment",
+      "sha256": "4714c124ad499c14987d031a46c23ba2163cc3f7b40d0f734ebf06fcb4210d5e",
+      "content_sha256": null,
+      "bytes": 64942,
+      "generated_by_command": "uv run python -m quantrisk.experiments.portfolio_optimization",
+      "generated_utc": "2026-10-24T03:09:37+00:00",
+      "command_recorded_in": "experiments/portfolio_optimization/results/portfolio_optimisation_study.json"
+    },
+    {
+      "path": "experiments/portfolio_optimization/results/estimator_out_of_sample.csv",
+      "category": "statistical_experiment",
+      "sha256": "5d8aba9a1e3c9e3d35abddd895f99a55351344c66b3f8e126f0cab9cc46e99c0",
+      "content_sha256": "fcf0ab1e6aa5cf6ca6aa9425236d1288bae1eae7dd2b2dd5df4bf4381eca194a",
+      "bytes": 404029,
+      "generated_by_command": "uv run python -m quantrisk.experiments.portfolio_optimization",
+      "generated_utc": "2026-10-24T03:09:37+00:00",
+      "command_recorded_in": "experiments/portfolio_optimization/results/portfolio_optimisation_study.json"
+    },
+    {
+      "path": "experiments/portfolio_optimization/results/objective_comparison.csv",
+      "category": "statistical_experiment",
+      "sha256": "764fb22c8b7f3f94521c94b4cb683ef8596b6c3c68d03f6c9a58d3765879d77b",
+      "content_sha256": "6c245a0892588bf3f6bcf85e3b7c071aad3adb1bc682a12bbf0dc104928e1dd1",
+      "bytes": 40865,
+      "generated_by_command": "uv run python -m quantrisk.experiments.portfolio_optimization",
+      "generated_utc": "2026-10-24T03:09:37+00:00",
+      "command_recorded_in": "experiments/portfolio_optimization/results/portfolio_optimisation_study.json"
+    },
+    {
+      "path": "experiments/portfolio_optimization/results/portfolio_optimisation_study.json",
+      "category": "statistical_experiment",
+      "sha256": "f498d5fb859ff45fc8b7cb5de9ce2a64c4ce152c98dcc6b1fa7b441926ea7caa",
+      "content_sha256": "3768b7cde83c8bab1009f4fade632a5d51ae5e0c954dcbffd8c56e005737c4b1",
+      "bytes": 27964,
+      "generated_by_command": "uv run python -m quantrisk.experiments.portfolio_optimization",
+      "generated_utc": "2026-10-24T03:09:37+00:00",
+      "command_recorded_in": "experiments/portfolio_optimization/results/portfolio_optimisation_study.json"
+    },
+    {
+      "path": "experiments/portfolio_optimization/results/solver_robustness.csv",
+      "category": "statistical_experiment",
+      "sha256": "b9b9bd4a34700d544c91b2a79b39e38414cf7da66fb8e48fb02f66d1a8c12ea7",
+      "content_sha256": "c8562d27a87951e0c35872039e12d3d1b4ef9d8cd3db888ce61d5164e0a9c7ac",
+      "bytes": 5887,
+      "generated_by_command": "uv run python -m quantrisk.experiments.portfolio_optimization",
+      "generated_utc": "2026-10-24T03:09:37+00:00",
+      "command_recorded_in": "experiments/portfolio_optimization/results/portfolio_optimisation_study.json"
+    },
+    {
+      "path": "experiments/stress_testing/results/linearisation_error.csv",
+      "category": "statistical_experiment",
+      "sha256": "21f7700ebda56c47d41fa5b3935f05cbdf64e25190462c8e8427c2b8fd63fcfe",
+      "content_sha256": "90fee00f83e273739d6ca47e9b478ebc46efc2c13c6d5b39a4ebebb77cf91b41",
+      "bytes": 1210,
+      "generated_by_command": "uv run python -m quantrisk.experiments.stress_testing",
+      "generated_utc": "2026-10-24T03:09:55+00:00",
+      "command_recorded_in": "experiments/stress_testing/results/stress_testing_study.json"
+    },
+    {
+      "path": "experiments/stress_testing/results/linearisation_error.png",
+      "category": "statistical_experiment",
+      "sha256": "bf781c077aa6d034b61e1d492a1b46c9b10f6356962305c55b5c52f2da6a5d1d",
+      "content_sha256": null,
+      "bytes": 43839,
+      "generated_by_command": "uv run python -m quantrisk.experiments.stress_testing",
+      "generated_utc": "2026-10-24T03:09:55+00:00",
+      "command_recorded_in": "experiments/stress_testing/results/stress_testing_study.json"
+    },
+    {
+      "path": "experiments/stress_testing/results/scenario_ranking.csv",
+      "category": "statistical_experiment",
+      "sha256": "7837a1819bc495c2451b8b52d84717104b191b59529bc843de3b28e7474eed2c",
+      "content_sha256": "d3f6a41fa3e1ee13bd35f726fe1a20c2b7fd0d440f538159aa23cf5295f72f01",
+      "bytes": 7772,
+      "generated_by_command": "uv run python -m quantrisk.experiments.stress_testing",
+      "generated_utc": "2026-10-24T03:09:55+00:00",
+      "command_recorded_in": "experiments/stress_testing/results/stress_testing_study.json"
+    },
+    {
+      "path": "experiments/stress_testing/results/stress_testing_study.json",
+      "category": "statistical_experiment",
+      "sha256": "51ae1a6848b9f31571c84c7f511006f8e3dac669d8cf98d4101b34abdd18519e",
+      "content_sha256": "1348184c99dd5893251ed7028b8c40595108395137e12e87b822e3f214aac653",
+      "bytes": 10649,
+      "generated_by_command": "uv run python -m quantrisk.experiments.stress_testing",
+      "generated_utc": "2026-10-24T03:09:55+00:00",
+      "command_recorded_in": "experiments/stress_testing/results/stress_testing_study.json"
+    },
+    {
+      "path": "experiments/stress_testing/results/var_decomposition.csv",
+      "category": "statistical_experiment",
+      "sha256": "81ef765b89d657cd1ae8d4fbed66b3758da729ed3b0bc467ba07998424ff009e",
+      "content_sha256": "ca5f7a668d77bb97e65f015d2efee4e86bc6892bbf0bb49a5d84669f68708d6e",
+      "bytes": 2693,
+      "generated_by_command": "uv run python -m quantrisk.experiments.stress_testing",
+      "generated_utc": "2026-10-24T03:09:55+00:00",
+      "command_recorded_in": "experiments/stress_testing/results/stress_testing_study.json"
+    },
+    {
+      "path": "experiments/real_data_risk_study/results/real_data_book_pnl.csv",
+      "category": "statistical_experiment",
+      "sha256": "fcf8b3b0afce53e721629d00bcba9e25c750e68cd6c64d93bed63718eb75716a",
+      "content_sha256": "f47b89e21a167405bea33d76ab4df4d3ebe89afe8868f1a69a4c29abd29cf870",
+      "bytes": 79811,
+      "generated_by_command": "uv run python -m quantrisk.experiments.real_data_risk_study",
+      "generated_utc": "2026-12-06T10:30:10+00:00",
+      "command_recorded_in": "experiments/real_data_risk_study/results/real_data_risk_study.json"
+    },
+    {
+      "path": "experiments/real_data_risk_study/results/real_data_risk_study.json",
+      "category": "statistical_experiment",
+      "sha256": "5268b79f90294e47c0670c02abac6613f6211e61b5d6690cf2cc1bac6ec7ee96",
+      "content_sha256": "04c7b15e631fc969cbe529a9055dd5f7fd79672cc3841fa82c90509bd9cfa4ec",
+      "bytes": 24701,
+      "generated_by_command": "uv run python -m quantrisk.experiments.real_data_risk_study",
+      "generated_utc": "2026-12-06T10:30:10+00:00",
+      "command_recorded_in": "experiments/real_data_risk_study/results/real_data_risk_study.json"
+    },
+    {
+      "path": "experiments/real_data_risk_study/results/real_data_violation_coverage.png",
+      "category": "statistical_experiment",
+      "sha256": "f8a2845087328cd6afb5af5442c5820651b18f528872e32c85df8b052fa5bd2c",
+      "content_sha256": null,
+      "bytes": 74454,
+      "generated_by_command": "uv run python -m quantrisk.experiments.real_data_risk_study",
+      "generated_utc": "2026-12-06T10:30:10+00:00",
+      "command_recorded_in": "experiments/real_data_risk_study/results/real_data_risk_study.json"
+    },
+    {
+      "path": "experiments/real_data_risk_study/results/real_data_violations.csv",
+      "category": "statistical_experiment",
+      "sha256": "9404d67d4def63260bde88a9444fafafc02395a73ec6c1f1a7413b7607f04e61",
+      "content_sha256": "228a42e4680a281e5b6f7f544f4c8647bb8561f40621eb254edc64878d8c7c59",
+      "bytes": 255605,
+      "generated_by_command": "uv run python -m quantrisk.experiments.real_data_risk_study",
+      "generated_utc": "2026-12-06T10:30:10+00:00",
+      "command_recorded_in": "experiments/real_data_risk_study/results/real_data_risk_study.json"
+    },
+    {
+      "path": "experiments/linearisation_error_bound/results/linearisation_bound.csv",
+      "category": "statistical_experiment",
+      "sha256": "52b5b9666c193e070291e5fc2bacf789ece42d624b349321dba90d3b9d7ef0e6",
+      "content_sha256": "16eadfe0f414f7a4731c7d4487a33d114d548a5176640b0fecbfe2be24f532df",
+      "bytes": 5863,
+      "generated_by_command": "uv run python -m quantrisk.experiments.linearisation_error_bound",
+      "generated_utc": "2026-10-24T03:09:42+00:00",
+      "command_recorded_in": "experiments/linearisation_error_bound/results/linearisation_error_bound.json"
+    },
+    {
+      "path": "experiments/linearisation_error_bound/results/linearisation_bound.png",
+      "category": "statistical_experiment",
+      "sha256": "78c28e042a523a8294eb320c62b57ec029beca484cff73f3ef9888fa73b6485f",
+      "content_sha256": null,
+      "bytes": 224162,
+      "generated_by_command": "uv run python -m quantrisk.experiments.linearisation_error_bound",
+      "generated_utc": "2026-10-24T03:09:42+00:00",
+      "command_recorded_in": "experiments/linearisation_error_bound/results/linearisation_error_bound.json"
+    },
+    {
+      "path": "experiments/linearisation_error_bound/results/linearisation_error_bound.json",
+      "category": "statistical_experiment",
+      "sha256": "7262e4ac11c059941f74f71532a4d8df29cab24e9c186658ff8521a56f9d7005",
+      "content_sha256": "c3cfa2bc7f6a4496cbbdc1497ed80819d89a2d127f3028ca1af71ae3435fb43e",
+      "bytes": 27525,
+      "generated_by_command": "uv run python -m quantrisk.experiments.linearisation_error_bound",
+      "generated_utc": "2026-10-24T03:09:42+00:00",
+      "command_recorded_in": "experiments/linearisation_error_bound/results/linearisation_error_bound.json"
+    },
+    {
+      "path": "experiments/two_factor_error_bound/results/published_scenario_bound.csv",
+      "category": "statistical_experiment",
+      "sha256": "8c5a12744d5b7fa928b9321d2efe5be771cd9b3143725b21ed184fda58c012a5",
+      "content_sha256": "9522536ec7c0e271df3fcbadc21ac30aa4a18dc2c0d56785572adc7dcfdfb2f0",
+      "bytes": 554,
+      "generated_by_command": "uv run python -m quantrisk.experiments.two_factor_error_bound",
+      "generated_utc": "2026-10-24T03:09:51+00:00",
+      "command_recorded_in": "experiments/two_factor_error_bound/results/two_factor_bound.json"
+    },
+    {
+      "path": "experiments/two_factor_error_bound/results/two_factor_bound.csv",
+      "category": "statistical_experiment",
+      "sha256": "033781694c4917d436c89079eca7d0c312abfed50a950fb6c492c36fdfbcb911",
+      "content_sha256": "880906a8416ec22c00b6e63d2743816c33fe96d020493b3ee444a01ec9a18876",
+      "bytes": 57268,
+      "generated_by_command": "uv run python -m quantrisk.experiments.two_factor_error_bound",
+      "generated_utc": "2026-10-24T03:09:51+00:00",
+      "command_recorded_in": "experiments/two_factor_error_bound/results/two_factor_bound.json"
+    },
+    {
+      "path": "experiments/two_factor_error_bound/results/two_factor_bound.json",
+      "category": "statistical_experiment",
+      "sha256": "d8aac86b6c757ab5893acf0d0bf0d8f02eb5df244d20de229a1554849d34ffcf",
+      "content_sha256": "91410b4671d28b4985f70600b5490206d001bc82dd71a8aac4b2862c371b6724",
+      "bytes": 190407,
+      "generated_by_command": "uv run python -m quantrisk.experiments.two_factor_error_bound",
+      "generated_utc": "2026-10-24T03:09:51+00:00",
+      "command_recorded_in": "experiments/two_factor_error_bound/results/two_factor_bound.json"
+    },
+    {
+      "path": "experiments/two_factor_error_bound/results/two_factor_bound.png",
+      "category": "statistical_experiment",
+      "sha256": "f5033cbee4362ec537448480ea27ab79e811c88b94ada7e751cd6a7b656d4a31",
+      "content_sha256": null,
+      "bytes": 145572,
+      "generated_by_command": "uv run python -m quantrisk.experiments.two_factor_error_bound",
+      "generated_utc": "2026-10-24T03:09:51+00:00",
+      "command_recorded_in": "experiments/two_factor_error_bound/results/two_factor_bound.json"
+    },
+    {
+      "path": "experiments/restrike_gamma_map/results/cancellation_columns.csv",
+      "category": "statistical_experiment",
+      "sha256": "82ccd22863b62f182428c87513cf1b9423ee897acf5ce95ab862c24a1ad59037",
+      "content_sha256": "de8ae5e16e8bbc7289c85448edc5b1f7ed8a0b7b1073bfd3c9449c8c4b1597bb",
+      "bytes": 2947,
+      "generated_by_command": "uv run python -m quantrisk.experiments.restrike_gamma_map",
+      "generated_utc": "2026-12-06T10:30:08+00:00",
+      "command_recorded_in": "experiments/restrike_gamma_map/results/restrike_gamma_map.json"
+    },
+    {
+      "path": "experiments/restrike_gamma_map/results/published_scenario_maps.csv",
+      "category": "statistical_experiment",
+      "sha256": "0b7921bb075d464fa596ba7c3fba516c5a067c67dddc1d3717f1943abf3b7140",
+      "content_sha256": "c7580972742f1de96bc24101b0383a94fd425cb6aa8397e41ebcfc849c6a2674",
+      "bytes": 505,
+      "generated_by_command": "uv run python -m quantrisk.experiments.restrike_gamma_map",
+      "generated_utc": "2026-12-06T10:30:08+00:00",
+      "command_recorded_in": "experiments/restrike_gamma_map/results/restrike_gamma_map.json"
+    },
+    {
+      "path": "experiments/restrike_gamma_map/results/restrike_gamma_map.csv",
+      "category": "statistical_experiment",
+      "sha256": "ce5b1e753354d49b046f9c9e191d9dda94724889bf18712ff73326c2b6561f00",
+      "content_sha256": "ec2209cd1ef2fbe6bfb40cbb594f0883284424a1434b09a2925afbdf7d114562",
+      "bytes": 39993,
+      "generated_by_command": "uv run python -m quantrisk.experiments.restrike_gamma_map",
+      "generated_utc": "2026-12-06T10:30:08+00:00",
+      "command_recorded_in": "experiments/restrike_gamma_map/results/restrike_gamma_map.json"
+    },
+    {
+      "path": "experiments/restrike_gamma_map/results/restrike_gamma_map.json",
+      "category": "statistical_experiment",
+      "sha256": "05a733f51e8282c5c471f63cf1ccdfcee767fed287fc5b069a5f3a8e7c7f08fc",
+      "content_sha256": "dbef086389de7505b01226399fbf8b3215084f64f04698b7b17544da06f1cc7e",
+      "bytes": 56172,
+      "generated_by_command": "uv run python -m quantrisk.experiments.restrike_gamma_map",
+      "generated_utc": "2026-12-06T10:30:08+00:00",
+      "command_recorded_in": "experiments/restrike_gamma_map/results/restrike_gamma_map.json"
+    },
+    {
+      "path": "experiments/fourth_order_crossing_map/results/fourth_order_crossing_columns.csv",
+      "category": "statistical_experiment",
+      "sha256": "d172f7b240477f550b8d9f720371dc7293b7c47422ac20d5f13a4a30bca9ff87",
+      "content_sha256": "0c6bb20dd705b66b5b2a75634b88addab9426710ce749eccd65107f5938d15b3",
+      "bytes": 2067,
+      "generated_by_command": "uv run python -m quantrisk.experiments.fourth_order_crossing_map",
+      "generated_utc": "2026-12-06T10:30:08.245747+00:00",
+      "command_recorded_in": "experiments/fourth_order_crossing_map/results/fourth_order_crossing_map.json"
+    },
+    {
+      "path": "experiments/fourth_order_crossing_map/results/fourth_order_crossing_map.json",
+      "category": "statistical_experiment",
+      "sha256": "38fcce5ea3b0073e83453524d2b07879e5f1e760ece8e118fd9e1c5c3bbb0441",
+      "content_sha256": "ab15304345106b529dad29d7e3b9054ba11a4d8ae62d23440a84137c3ce241fe",
+      "bytes": 39213,
+      "generated_by_command": "uv run python -m quantrisk.experiments.fourth_order_crossing_map",
+      "generated_utc": "2026-12-06T10:30:08.245747+00:00",
+      "command_recorded_in": "experiments/fourth_order_crossing_map/results/fourth_order_crossing_map.json"
+    },
+    {
+      "path": "experiments/fourth_order_crossing_map/results/fourth_order_residual_rays.csv",
+      "category": "statistical_experiment",
+      "sha256": "3f593ab5f62c164d2d7351cf4decaac36b0e545f72dad5629b1cfd58716f89e1",
+      "content_sha256": "e838970d75b36b7c65df29432eca730bde7672dea3f0feda1f6551ffc0941fe6",
+      "bytes": 3495,
+      "generated_by_command": "uv run python -m quantrisk.experiments.fourth_order_crossing_map",
+      "generated_utc": "2026-12-06T10:30:08.245747+00:00",
+      "command_recorded_in": "experiments/fourth_order_crossing_map/results/fourth_order_crossing_map.json"
+    },
+    {
+      "path": "experiments/second_book_crossing_map/results/second_book_columns.csv",
+      "category": "statistical_experiment",
+      "sha256": "ab16e67bf9b49201fc8274c8fefce44f20e8b9044280f698eae17099986a927e",
+      "content_sha256": "67d2d4a8b92da501d88d067dae833a48b73a1fc49c524fb097617a762c6bab75",
+      "bytes": 5519,
+      "generated_by_command": "uv run python -m quantrisk.experiments.second_book_crossing_map",
+      "generated_utc": "2026-10-24T03:10:21.067950+00:00",
+      "command_recorded_in": "experiments/second_book_crossing_map/results/second_book_crossing_map.json"
+    },
+    {
+      "path": "experiments/second_book_crossing_map/results/second_book_crossing_map.json",
+      "category": "statistical_experiment",
+      "sha256": "a72524d2d0c32fd382f9da19b59d65cc9dd7dc1983c98bc00ec02abc4d2a0def",
+      "content_sha256": "c5cdaa4e639a38c184ad346d27a2c9f2e0388f0990bed9d21e9154a4185ab9c9",
+      "bytes": 37790,
+      "generated_by_command": "uv run python -m quantrisk.experiments.second_book_crossing_map",
+      "generated_utc": "2026-10-24T03:10:21.067950+00:00",
+      "command_recorded_in": "experiments/second_book_crossing_map/results/second_book_crossing_map.json"
+    },
+    {
+      "path": "experiments/fifth_order_crossing_map/results/fifth_order_columns_deep_out_of_the_money.csv",
+      "category": "statistical_experiment",
+      "sha256": "8fc3c147cff391f9c90c29bae64cbcb61ca3fd1aea9538d0d1de183eaf95740a",
+      "content_sha256": "05eea7ea09625aa4d2b3f24d0a12a9ddaad01e651fc56893d381dc1d65590df2",
+      "bytes": 1454,
+      "generated_by_command": "uv run python -m quantrisk.experiments.fifth_order_crossing_map",
+      "generated_utc": "2026-10-24T03:10:52.499465+00:00",
+      "command_recorded_in": "experiments/fifth_order_crossing_map/results/fifth_order_crossing_map.json"
+    },
+    {
+      "path": "experiments/fifth_order_crossing_map/results/fifth_order_columns_in_the_money.csv",
+      "category": "statistical_experiment",
+      "sha256": "924794df67d14557185ff27cb4201198cb8c5e80ff429f5c202cf518e268f330",
+      "content_sha256": "63d5c5e8fcae883b708cda71e0fe0fa67fdf8669fd44f673069723e9ae377a84",
+      "bytes": 1233,
+      "generated_by_command": "uv run python -m quantrisk.experiments.fifth_order_crossing_map",
+      "generated_utc": "2026-10-24T03:10:52.499465+00:00",
+      "command_recorded_in": "experiments/fifth_order_crossing_map/results/fifth_order_crossing_map.json"
+    },
+    {
+      "path": "experiments/fifth_order_crossing_map/results/fifth_order_columns_long-dated_wide.csv",
+      "category": "statistical_experiment",
+      "sha256": "99379d99d2f18896ff7d2714a2fb58347f76a02f181813e5c2c9467be03d3fa7",
+      "content_sha256": "5b62bba7573e34ffbffce22d2f3f7f3dab1cdfefc63353bbf11e5c1d2f836d19",
+      "bytes": 1380,
+      "generated_by_command": "uv run python -m quantrisk.experiments.fifth_order_crossing_map",
+      "generated_utc": "2026-10-24T03:10:52.499465+00:00",
+      "command_recorded_in": "experiments/fifth_order_crossing_map/results/fifth_order_crossing_map.json"
+    },
+    {
+      "path": "experiments/fifth_order_crossing_map/results/fifth_order_columns_long_dated_wide.csv",
+      "category": "statistical_experiment",
+      "sha256": "99379d99d2f18896ff7d2714a2fb58347f76a02f181813e5c2c9467be03d3fa7",
+      "content_sha256": "5b62bba7573e34ffbffce22d2f3f7f3dab1cdfefc63353bbf11e5c1d2f836d19",
+      "bytes": 1380,
+      "generated_by_command": "uv run python -m quantrisk.experiments.fifth_order_crossing_map",
+      "generated_utc": "2026-10-24T03:10:52.499465+00:00",
+      "command_recorded_in": "experiments/fifth_order_crossing_map/results/fifth_order_crossing_map.json"
+    },
+    {
+      "path": "experiments/fifth_order_crossing_map/results/fifth_order_columns_published_ladder.csv",
+      "category": "statistical_experiment",
+      "sha256": "dc2819374aead94db1d40b13d55d98b1dad076dcb17531fe1e54dd2388df1665",
+      "content_sha256": "9fba73042e45af548ff6404b8bead8981732fe4b10bc45f5afa8212c49d14e50",
+      "bytes": 1322,
+      "generated_by_command": "uv run python -m quantrisk.experiments.fifth_order_crossing_map",
+      "generated_utc": "2026-10-24T03:10:52.499465+00:00",
+      "command_recorded_in": "experiments/fifth_order_crossing_map/results/fifth_order_crossing_map.json"
+    },
+    {
+      "path": "experiments/fifth_order_crossing_map/results/fifth_order_columns_short-dated_tight.csv",
+      "category": "statistical_experiment",
+      "sha256": "b9f906f413003e18982a0602bb974591fdcc9c45b6c95473ce16d78e14d56e6f",
+      "content_sha256": "23771ac174f4df08cca7a6e8c319b3066f9829a5c14f6ac50ed439e020e02b26",
+      "bytes": 1089,
+      "generated_by_command": "uv run python -m quantrisk.experiments.fifth_order_crossing_map",
+      "generated_utc": "2026-10-24T03:10:52.499465+00:00",
+      "command_recorded_in": "experiments/fifth_order_crossing_map/results/fifth_order_crossing_map.json"
+    },
+    {
+      "path": "experiments/fifth_order_crossing_map/results/fifth_order_columns_short_dated_tight.csv",
+      "category": "statistical_experiment",
+      "sha256": "b9f906f413003e18982a0602bb974591fdcc9c45b6c95473ce16d78e14d56e6f",
+      "content_sha256": "23771ac174f4df08cca7a6e8c319b3066f9829a5c14f6ac50ed439e020e02b26",
+      "bytes": 1089,
+      "generated_by_command": "uv run python -m quantrisk.experiments.fifth_order_crossing_map",
+      "generated_utc": "2026-10-24T03:10:52.499465+00:00",
+      "command_recorded_in": "experiments/fifth_order_crossing_map/results/fifth_order_crossing_map.json"
+    },
+    {
+      "path": "experiments/fifth_order_crossing_map/results/fifth_order_crossing_map.json",
+      "category": "statistical_experiment",
+      "sha256": "37530b7fdf227a37186e8c654a4e66f305924fb08bf413e39e53bc1e39975b6b",
+      "content_sha256": "66aa1dfaa43884d876ca4843d3120e483b2d2d3f3354d2cf8c2db36b60d5efbd",
+      "bytes": 46779,
+      "generated_by_command": "uv run python -m quantrisk.experiments.fifth_order_crossing_map",
+      "generated_utc": "2026-10-24T03:10:52.499465+00:00",
+      "command_recorded_in": "experiments/fifth_order_crossing_map/results/fifth_order_crossing_map.json"
+    },
+    {
+      "path": "experiments/fifth_order_crossing_map/results/fifth_order_radii.csv",
+      "category": "statistical_experiment",
+      "sha256": "5af6846cc1fe881231729c54f8faeea6a2c2b106ae19b411d2597b869f37cef8",
+      "content_sha256": "f96c3329446512d18c502913cc1fa063bd26fa50b59ebef3e7332066e6e937cf",
+      "bytes": 427,
+      "generated_by_command": "uv run python -m quantrisk.experiments.fifth_order_crossing_map",
+      "generated_utc": "2026-10-24T03:10:52.499465+00:00",
+      "command_recorded_in": "experiments/fifth_order_crossing_map/results/fifth_order_crossing_map.json"
+    },
+    {
+      "path": "experiments/sixth_book_crossing_map/results/sixth_book_crossing_map.json",
+      "category": "statistical_experiment",
+      "sha256": "916912571fa7ba4e90a655ff4d2c38aee8b1c687f0bfab243ba62053130c69c9",
+      "content_sha256": "1b034e5c7aee129458a6ecbc0f709bd3ae91fe7c8604d3082709b92eb984de6e",
+      "bytes": 58396,
+      "generated_by_command": "uv run python -m quantrisk.experiments.sixth_book_crossing_map",
+      "generated_utc": "2026-10-24T03:11:42+00:00",
+      "command_recorded_in": "experiments/sixth_book_crossing_map/results/sixth_book_crossing_map.json"
+    },
+    {
+      "path": "benchmarks/suite/results/suite_headline.csv",
+      "category": "suite_aggregate",
+      "sha256": "dc4f4f29d2ba416e4098e8844be88fe11cb2fac300384a710af4e16dcca2a333",
+      "content_sha256": "914703d8ae71455a15132f1c259dd0e6597074c493316c009b611008b985d24f",
+      "bytes": 41996,
+      "generated_by_command": "uv run python -m tools.run_benchmark_suite --require-all",
+      "generated_utc": "2026-10-24T03:11:42+00:00",
+      "command_recorded_in": "benchmarks/suite/results/suite_run.json"
+    },
+    {
+      "path": "benchmarks/suite/results/suite_run.json",
+      "category": "suite_aggregate",
+      "sha256": "df3d4ec60c09b23f67142ecda30ccc1ff0f30fa5af0b8bb31fb311640eb4a5b0",
+      "content_sha256": "4e2abaf47a09e3698c48f2cf65622f883de25c3c2150ff5c0ec6f70944656db9",
+      "bytes": 60050,
+      "generated_by_command": "uv run python -m tools.run_benchmark_suite --require-all",
+      "generated_utc": "2026-10-24T03:11:42+00:00",
+      "command_recorded_in": "benchmarks/suite/results/suite_run.json"
+    },
+    {
+      "path": "benchmarks/suite/results/suite_summary.md",
+      "category": "suite_aggregate",
+      "sha256": "95ed76140343fdade2ee84cb2fffc791c73ded69b1859bd923925569d8295e3e",
+      "content_sha256": null,
+      "bytes": 10268,
+      "generated_by_command": "uv run python -m tools.run_benchmark_suite --require-all",
+      "generated_utc": "2026-10-24T03:11:42+00:00",
+      "command_recorded_in": "benchmarks/suite/results/suite_run.json"
+    },
+    {
+      "path": "benchmarks/suite/results/validation_envelope.png",
+      "category": "suite_aggregate",
+      "sha256": "bc9717ba630ebe283044e10a1294496f907683d48d14fb9ed57b96cb6b367a84",
+      "content_sha256": null,
+      "bytes": 140370,
+      "generated_by_command": "uv run python -m tools.run_benchmark_suite --require-all",
+      "generated_utc": "2026-10-24T03:11:42+00:00",
+      "command_recorded_in": "benchmarks/suite/results/suite_run.json"
+    },
+    {
+      "path": "data/fixtures/cftc_disagg_cot_2024_excerpt.csv",
+      "category": "offline_fixture",
+      "sha256": "e8405ac34c7ff3a6beb5d00250968f4c2f68ed560072fb7f071409b160fdacf5",
+      "content_sha256": "e2159e5ce0be0dca4df23224814cb2fefb4e5c776853f9a4f5aef3f9a4a353aa",
+      "bytes": 8228,
+      "generated_by_command": "uv run python -m tools.record_data_fixtures",
+      "generated_utc": "2026-09-27T05:47:52+00:00",
+      "command_recorded_in": "data/fixtures/cftc_disagg_cot_2024_excerpt.csv.provenance.json"
+    },
+    {
+      "path": "data/fixtures/edgar_0000320193_Assets.json",
+      "category": "offline_fixture",
+      "sha256": "4378cc0249e20299870f7471471e05367f5c0faafdcc6addf739cd9f17648145",
+      "content_sha256": "6efad5aacf6137b9d39d192826cbd705316f8898caf58790a58778afdc4c8a6c",
+      "bytes": 19972,
+      "generated_by_command": "uv run python -m tools.record_data_fixtures",
+      "generated_utc": "2026-09-27T05:45:24+00:00",
+      "command_recorded_in": "data/fixtures/edgar_0000320193_Assets.json.provenance.json"
+    },
+    {
+      "path": "data/fixtures/edgar_0000320193_CashAndCashEquivalentsAtCarryingValue.json",
+      "category": "offline_fixture",
+      "sha256": "0d7146e8db9c12ecb46e6c5e4caee0a21f6e0a469bfb66fbdaab8dc9ed27e7bb",
+      "content_sha256": "f9709f7a8b9eb76441dbed25c90f548c81a9eb6b8a59233be6bbbc6e5b083274",
+      "bytes": 30428,
+      "generated_by_command": "uv run python -m tools.record_data_fixtures",
+      "generated_utc": "2026-09-27T05:45:27+00:00",
+      "command_recorded_in": "data/fixtures/edgar_0000320193_CashAndCashEquivalentsAtCarryingValue.json.provenance.json"
+    },
+    {
+      "path": "data/fixtures/edgar_0000320193_Liabilities.json",
+      "category": "offline_fixture",
+      "sha256": "9973b1cb5c000160128d73b99b8cdb09fa11f15ab6a613eade252ce85ee33f61",
+      "content_sha256": "edc51a08ef29504dc5f7aebc479067c6f8951b73a4e87abc805cbd41e7f28d1c",
+      "bytes": 19769,
+      "generated_by_command": "uv run python -m tools.record_data_fixtures",
+      "generated_utc": "2026-09-27T05:45:25+00:00",
+      "command_recorded_in": "data/fixtures/edgar_0000320193_Liabilities.json.provenance.json"
+    },
+    {
+      "path": "data/fixtures/edgar_0000320193_NetIncomeLoss.json",
+      "category": "offline_fixture",
+      "sha256": "9b6ac23b024662c95dc7b4088a448bf60a31ff672e2f328161c5ceda6a8b9915",
+      "content_sha256": "3132214fba2609d96845b6d9e420a3283b01d796314c8af71b439ce338306313",
+      "bytes": 50767,
+      "generated_by_command": "uv run python -m tools.record_data_fixtures",
+      "generated_utc": "2026-09-27T05:45:29+00:00",
+      "command_recorded_in": "data/fixtures/edgar_0000320193_NetIncomeLoss.json.provenance.json"
+    },
+    {
+      "path": "data/fixtures/edgar_0000320193_Revenues.json",
+      "category": "offline_fixture",
+      "sha256": "ae228f6e452e9dd051b876be882802379f3a8a1569297ba4a8474ee437308c05",
+      "content_sha256": "1f82638b08ac5b4181222260927551986ee979c29538432dc71eced531df2098",
+      "bytes": 2252,
+      "generated_by_command": "uv run python -m tools.record_data_fixtures",
+      "generated_utc": "2026-09-27T05:45:28+00:00",
+      "command_recorded_in": "data/fixtures/edgar_0000320193_Revenues.json.provenance.json"
+    },
+    {
+      "path": "data/fixtures/edgar_0001652044_Assets.json",
+      "category": "offline_fixture",
+      "sha256": "b682c1a98895cb342f4de9d4eb0176572153f32827b7750ba9f01a09ef9148fe",
+      "content_sha256": "6cfc15b3967dcd62a4218b7bf347c4bcd2f26260e847c801590e1bccd9ae31dc",
+      "bytes": 12496,
+      "generated_by_command": "uv run python -m tools.record_data_fixtures",
+      "generated_utc": "2026-09-27T05:45:31+00:00",
+      "command_recorded_in": "data/fixtures/edgar_0001652044_Assets.json.provenance.json"
+    },
+    {
+      "path": "data/fixtures/fred_BAMLH0A0HYM2_2024-01-01_2024-03-31.csv",
+      "category": "offline_fixture",
+      "sha256": "c68cf568fc7704f82bd394a5d073bacd8de241cc029ed01c6e36c1327e0ec399",
+      "content_sha256": "c68cf568fc7704f82bd394a5d073bacd8de241cc029ed01c6e36c1327e0ec399",
+      "bytes": 1066,
+      "generated_by_command": "uv run python -m tools.record_data_fixtures",
+      "generated_utc": "2026-09-27T05:45:37+00:00",
+      "command_recorded_in": "data/fixtures/fred_BAMLH0A0HYM2_2024-01-01_2024-03-31.csv.provenance.json"
+    },
+    {
+      "path": "data/fixtures/fred_DFF_2024-01-01_2024-01-31.csv",
+      "category": "offline_fixture",
+      "sha256": "2a22a34203a26c256faa7fabd3cbe6d1e870583fa26703f676ffd9a3a5533641",
+      "content_sha256": "2a22a34203a26c256faa7fabd3cbe6d1e870583fa26703f676ffd9a3a5533641",
+      "bytes": 517,
+      "generated_by_command": "uv run python -m tools.record_data_fixtures",
+      "generated_utc": "2026-09-27T05:45:32+00:00",
+      "command_recorded_in": "data/fixtures/fred_DFF_2024-01-01_2024-01-31.csv.provenance.json"
+    },
+    {
+      "path": "data/fixtures/fred_DGS10_2014-01-01_2026-09-26.csv",
+      "category": "offline_fixture",
+      "sha256": "0017855e5af8a5abef7e6132cf084d4d9b250bbd48092da72819d2eea2db92fb",
+      "content_sha256": "0017855e5af8a5abef7e6132cf084d4d9b250bbd48092da72819d2eea2db92fb",
+      "bytes": 52611,
+      "generated_by_command": "uv run python -m tools.record_data_fixtures",
+      "generated_utc": "2026-09-28T04:34:10+00:00",
+      "command_recorded_in": "data/fixtures/fred_DGS10_2014-01-01_2026-09-26.csv.provenance.json"
+    },
+    {
+      "path": "data/fixtures/fred_DGS10_2024-01-01_2024-03-31.csv",
+      "category": "offline_fixture",
+      "sha256": "c4bdcf1e7c70988b5bd7525f321bcfd0e0e5b347edeee32102fe0a72ae71d24b",
+      "content_sha256": "c4bdcf1e7c70988b5bd7525f321bcfd0e0e5b347edeee32102fe0a72ae71d24b",
+      "bytes": 1035,
+      "generated_by_command": "uv run python -m tools.record_data_fixtures",
+      "generated_utc": "2026-09-27T05:45:33+00:00",
+      "command_recorded_in": "data/fixtures/fred_DGS10_2024-01-01_2024-03-31.csv.provenance.json"
+    },
+    {
+      "path": "data/fixtures/fred_T10YIE_2014-01-01_2026-09-26.csv",
+      "category": "offline_fixture",
+      "sha256": "65b09b1ee4835ef1518609af33af26299dc528bdaf269c8deb0af84daee56007",
+      "content_sha256": "65b09b1ee4835ef1518609af33af26299dc528bdaf269c8deb0af84daee56007",
+      "bytes": 52628,
+      "generated_by_command": "uv run python -m tools.record_data_fixtures",
+      "generated_utc": "2026-09-28T04:44:49+00:00",
+      "command_recorded_in": "data/fixtures/fred_T10YIE_2014-01-01_2026-09-26.csv.provenance.json"
+    },
+    {
+      "path": "data/fixtures/fred_UNRATE_2023-01-01_2024-06-30.csv",
+      "category": "offline_fixture",
+      "sha256": "6faebe76e1704ac7bb3a8f8a08dcd327ca689c9dd9ea100174674884d7ff3868",
+      "content_sha256": "6faebe76e1704ac7bb3a8f8a08dcd327ca689c9dd9ea100174674884d7ff3868",
+      "bytes": 294,
+      "generated_by_command": "uv run python -m tools.record_data_fixtures",
+      "generated_utc": "2026-09-27T05:45:35+00:00",
+      "command_recorded_in": "data/fixtures/fred_UNRATE_2023-01-01_2024-06-30.csv.provenance.json"
+    },
+    {
+      "path": "data/fixtures/fred_VIXCLS_2014-01-01_2026-09-26.csv",
+      "category": "offline_fixture",
+      "sha256": "57f92b6a43942c4d1cdeb413644bc1f154b113126a8f5d21a1cd2eb28069ad27",
+      "content_sha256": "57f92b6a43942c4d1cdeb413644bc1f154b113126a8f5d21a1cd2eb28069ad27",
+      "bytes": 55953,
+      "generated_by_command": "uv run python -m tools.record_data_fixtures",
+      "generated_utc": "2026-09-28T04:34:11+00:00",
+      "command_recorded_in": "data/fixtures/fred_VIXCLS_2014-01-01_2026-09-26.csv.provenance.json"
+    },
+    {
+      "path": "data/fixtures/fred_VIXCLS_2024-01-01_2024-02-15.csv",
+      "category": "offline_fixture",
+      "sha256": "2035b7c892337b4531e340c892cd2e2d7ac9cf50e0f56113cd5a018cfee8bcda",
+      "content_sha256": "2035b7c892337b4531e340c892cd2e2d7ac9cf50e0f56113cd5a018cfee8bcda",
+      "bytes": 585,
+      "generated_by_command": "uv run python -m tools.record_data_fixtures",
+      "generated_utc": "2026-09-27T05:45:34+00:00",
+      "command_recorded_in": "data/fixtures/fred_VIXCLS_2024-01-01_2024-02-15.csv.provenance.json"
+    },
+    {
+      "path": "data/fixtures/fred_vintage_shape_synthetic.json",
+      "category": "offline_fixture",
+      "sha256": "2af59c233911ff8132a4cd0376b908c8e2f2c653797341960162d1b57f2e4293",
+      "content_sha256": "402e497ce8fa469eea67fe742a6bdc3c7cd6cf0bb5bc07ce409c770c83f4ea4c",
+      "bytes": 1078,
+      "generated_by_command": "uv run python -m tools.record_data_fixtures",
+      "generated_utc": "2026-09-27T05:47:51+00:00",
+      "command_recorded_in": "data/fixtures/fred_vintage_shape_synthetic.json.provenance.json"
+    }
+  ],
+  "totals": {
+    "artifacts": 95,
+    "bytes": 7209433,
+    "by_category": {
+      "correctness_benchmark": 8,
+      "performance_benchmark": 1,
+      "statistical_experiment": 66,
+      "suite_aggregate": 4,
+      "offline_fixture": 16
+    }
+  },
+  "warnings": [],
+  "integrity_note": "A hash proves the file has not changed since this manifest was written. It does not prove the number inside it is right \u2014 that is what the oracle comparisons and the phase reports' test output are for. Where the working tree was dirty at generation time, `repository.uncommitted_paths` lists what was not yet committed, and the evidence should be re-frozen after the commit that introduces it."
+}

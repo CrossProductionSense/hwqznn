@@ -1,0 +1,42 @@
+# Build
+build/*
+!build/site.lock
+dist/
+*.egg-info/
+*.so
+*.dylib
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+uv.lock.bak
+
+# CMake / FetchContent
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+_deps/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Downloaded public-data cache: per-machine, re-fetchable, never committed (data/README.md)
+data/cache/
+
+# LaTeX build products (the .tex/.bib/.pdf are committed; these are not)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+
+paper/*.fls
+paper/*.fdb_latexmk

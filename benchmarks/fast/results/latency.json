@@ -1,0 +1,93 @@
+{
+  "schema": "quantrisk-fast-benchmark/1",
+  "command": "python -m tools.bench_latency",
+  "seed": 42,
+  "notes": {
+    "measured_at_utc": "2026-12-06T08:31:00+00:00",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu": "Apple M5",
+    "python": "3.12.14",
+    "numpy": "2.5.3",
+    "compiler": "AppleClang 21.0.0.21000401",
+    "build_type": "Release",
+    "cxx_flags": "-O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wpedantic",
+    "git_commit": "57ef4f6fba63",
+    "threads_available": 10
+  },
+  "options": {
+    "python": {
+      "lane": "python",
+      "batch_size": 10000,
+      "repeats": 40,
+      "median_ms": 6.580292,
+      "best_ms": 6.483541,
+      "p50_us": 6580.2919999999995,
+      "p95_us": 6717.8184,
+      "p99_us": 6720.55162,
+      "throughput_per_second": 1542367.0491171414
+    },
+    "numpy": {
+      "lane": "numpy",
+      "batch_size": 10000,
+      "repeats": 40,
+      "median_ms": 0.22579149999999998,
+      "best_ms": 0.22249999999999998,
+      "p50_us": 225.79149999999998,
+      "p95_us": 235.85594999999998,
+      "p99_us": 247.14139,
+      "throughput_per_second": 44943820.22471911
+    },
+    "cxx_single": {
+      "lane": "c++ single",
+      "batch_size": 10000,
+      "repeats": 40,
+      "median_ms": 0.2810415,
+      "best_ms": 0.27825,
+      "p50_us": 281.0415,
+      "p95_us": 293.16184999999996,
+      "p99_us": 307.38424000000003,
+      "throughput_per_second": 35938903.86343216
+    },
+    "cxx_parallel": {
+      "lane": "c++ all cores",
+      "batch_size": 10000,
+      "repeats": 40,
+      "median_ms": 0.0904165,
+      "best_ms": 0.08425,
+      "p50_us": 90.41649999999998,
+      "p95_us": 95.35480000000001,
+      "p99_us": 97.22437,
+      "throughput_per_second": 118694362.01780415
+    }
+  },
+  "paths": {
+    "single": {
+      "lane": "c++ single",
+      "batch_size": 1000000,
+      "repeats": 10,
+      "median_ms": 18.062459000000004,
+      "best_ms": 17.896333000000002,
+      "p50_us": 18062.459000000003,
+      "p95_us": 18365.239400000002,
+      "p99_us": 18382.41428,
+      "throughput_per_second": 55877368.844220765
+    },
+    "parallel": {
+      "lane": "c++ all cores",
+      "batch_size": 1000000,
+      "repeats": 10,
+      "median_ms": 3.5896875,
+      "best_ms": 3.425291,
+      "p50_us": 3589.6875,
+      "p95_us": 3737.5333,
+      "p99_us": 3788.17306,
+      "throughput_per_second": 291945998.16482747
+    }
+  },
+  "agreement": {
+    "python_max_abs_diff": 3.175237850427948e-14,
+    "numpy_max_abs_diff": 4.263256414560601e-14,
+    "threads_bitwise_equal": true
+  }
+}

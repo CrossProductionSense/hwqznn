@@ -1,0 +1,20 @@
+{
+  "source": "FRED fredgraph.csv (S&P 500 index level)",
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2018-12-03&coed=2023-12-29",
+  "series_id": "SP500 daily index level, shock-replay window",
+  "retrieved_at_utc": "2026-12-07T12:17:56+00:00",
+  "sha256": "90c4aa042f24484bace26e3f5603c477188c2d974d5c1d0a432a9eefc5a3b0c7",
+  "bytes": 24274,
+  "license": "St. Louis Federal Reserve terms of use; attribution requested",
+  "request_policy": "",
+  "note": "index level, not a tradable price; no dividend is included because the index is a price index. Paired with the frozen VIXCLS series for implied volatility. The replay is scale-invariant, so the level's absolute scale enters no reported ratio and its returns are the index's real ones.",
+  "extra": {
+    "rows": 1277,
+    "window_start": "2018-12-03",
+    "window_end": "2023-12-29",
+    "first_session": "2018-12-03",
+    "last_session": "2023-12-29",
+    "raw_sha256": "3b55bed52a2540504f0e90974810200975509563d6d6f775cfb8d67eaa299b77",
+    "raw_bytes": 24862
+  }
+}

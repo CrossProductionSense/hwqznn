@@ -1,0 +1,1677 @@
+{
+  "command": "uv run python -m tools.run_benchmark_suite --require-all",
+  "environment": {
+    "cpp_build_type": "Release",
+    "cpp_compiler": "AppleClang 21.0.0.21000334",
+    "cpp_standard": "C++20",
+    "machine": "arm64",
+    "packages": {
+      "PyPortfolioOpt": "1.6.0",
+      "QuantLib": "1.43",
+      "cvxpy": "1.9.3",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.3",
+      "osqp": "1.1.3",
+      "pandas": "3.0.6",
+      "python": "3.12.14",
+      "quantrisk": "1.9.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0"
+    },
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.12.14"
+  },
+  "generated_at_utc": "2026-10-24T03:11:42+00:00",
+  "members": [
+    {
+      "artifact": "benchmarks/quantlib/results/pricing_vs_quantlib.json",
+      "artifact_sha256": "1219b5ac51d759b9109c8263a9ba088a431817dfe7b606acc096bc2c323e648c",
+      "command": "uv run python -m quantrisk.benchmarks.quantlib.pricing_validation",
+      "generated_at_utc": "2026-10-24T03:08:23+00:00",
+      "key": "pricing_vs_quantlib",
+      "kind": "correctness_benchmark",
+      "metrics": [
+        {
+          "artifact": "benchmarks/quantlib/results/pricing_vs_quantlib.json",
+          "label": "worst relative price error",
+          "source_keys": [
+            "worst_relative_error_above_floor",
+            "black_scholes_price"
+          ],
+          "value": 3.4620945917602674e-11
+        },
+        {
+          "artifact": "benchmarks/quantlib/results/pricing_vs_quantlib.json",
+          "label": "worst relative delta error",
+          "source_keys": [
+            "worst_relative_error_above_floor",
+            "greek_delta"
+          ],
+          "value": 9.99542143813424e-11
+        },
+        {
+          "artifact": "benchmarks/quantlib/results/pricing_vs_quantlib.json",
+          "label": "worst relative gamma error",
+          "source_keys": [
+            "worst_relative_error_above_floor",
+            "greek_gamma"
+          ],
+          "value": 3.1717488194024223e-13
+        },
+        {
+          "artifact": "benchmarks/quantlib/results/pricing_vs_quantlib.json",
+          "label": "worst relative vega error",
+          "source_keys": [
+            "worst_relative_error_above_floor",
+            "greek_vega"
+          ],
+          "value": 3.2870574815178305e-13
+        },
+        {
+          "artifact": "benchmarks/quantlib/results/pricing_vs_quantlib.json",
+          "label": "worst relative rho error",
+          "source_keys": [
+            "worst_relative_error_above_floor",
+            "greek_rho"
+          ],
+          "value": 1.0726686374534694e-07
+        },
+        {
+          "artifact": "benchmarks/quantlib/results/pricing_vs_quantlib.json",
+          "label": "worst relative theta error",
+          "source_keys": [
+            "worst_relative_error_above_floor",
+            "greek_theta"
+          ],
+          "value": 2.5264702069338426e-10
+        },
+        {
+          "artifact": "benchmarks/quantlib/results/pricing_vs_quantlib.json",
+          "label": "CRR 800-step gap to the analytic oracle (absolute)",
+          "source_keys": [
+            "worst_absolute_error",
+            "lattice[steps=800]"
+          ],
+          "value": 0.11429487744889855
+        },
+        {
+          "artifact": "benchmarks/quantlib/results/pricing_vs_quantlib.json",
+          "label": "worst american call relative error",
+          "source_keys": [
+            "worst_relative_error_above_floor",
+            "lattice_american_call"
+          ],
+          "value": 0.01961272864184868
+        }
+      ],
+      "plot": [
+        "worst relative price error",
+        "worst relative delta error",
+        "worst relative gamma error",
+        "worst relative vega error",
+        "worst relative theta error",
+        "worst relative rho error",
+        "worst american call relative error"
+      ],
+      "reason": "",
+      "script": "python/quantrisk/benchmarks/quantlib/pricing_validation.py",
+      "seconds": 2.122,
+      "status": "passed",
+      "title": "Black-Scholes, Greeks and CRR lattice vs QuantLib (18,816 rows)"
+    },
+    {
+      "artifact": "benchmarks/quantlib/results/monte_carlo_validation.json",
+      "artifact_sha256": "d2842cb1b6d841b08821fc2cbed9552310bcac6b84bfa768ce4d451545b3a078",
+      "command": "uv run python -m quantrisk.benchmarks.quantlib.monte_carlo_validation",
+      "generated_at_utc": "2026-10-24T03:08:26+00:00",
+      "key": "monte_carlo_vs_analytic",
+      "kind": "correctness_benchmark",
+      "metrics": [
+        {
+          "artifact": "benchmarks/quantlib/results/monte_carlo_validation.json",
+          "label": "plain MC z mean",
+          "source_keys": [
+            "z_score_vs_quantlib_analytic",
+            "plain",
+            "mean"
+          ],
+          "value": 0.03095561077884958
+        },
+        {
+          "artifact": "benchmarks/quantlib/results/monte_carlo_validation.json",
+          "label": "plain MC z std dev",
+          "source_keys": [
+            "z_score_vs_quantlib_analytic",
+            "plain",
+            "std"
+          ],
+          "value": 0.9304356360557189
+        },
+        {
+          "artifact": "benchmarks/quantlib/results/monte_carlo_validation.json",
+          "label": "antithetic MC z mean",
+          "source_keys": [
+            "z_score_vs_quantlib_analytic",
+            "antithetic",
+            "mean"
+          ],
+          "value": -0.022787123782423514
+        },
+        {
+          "artifact": "benchmarks/quantlib/results/monte_carlo_validation.json",
+          "label": "antithetic MC z std dev",
+          "source_keys": [
+            "z_score_vs_quantlib_analytic",
+            "antithetic",
+            "std"
+          ],
+          "value": 1.0138512198218503
+        },
+        {
+          "artifact": "benchmarks/quantlib/results/monte_carlo_validation.json",
+          "label": "control-variate MC z mean",
+          "source_keys": [
+            "z_score_vs_quantlib_analytic",
+            "control_variate",
+            "mean"
+          ],
+          "value": 0.050331186730374435
+        },
+        {
+          "artifact": "benchmarks/quantlib/results/monte_carlo_validation.json",
+          "label": "control-variate MC z std dev",
+          "source_keys": [
+            "z_score_vs_quantlib_analytic",
+            "control_variate",
+            "std"
+          ],
+          "value": 0.9231888363749086
+        }
+      ],
+      "plot": [
+        "plain MC z mean",
+        "plain MC z std dev",
+        "antithetic MC z mean",
+        "antithetic MC z std dev",
+        "control-variate MC z mean",
+        "control-variate MC z std dev"
+      ],
+      "reason": "",
+      "script": "python/quantrisk/benchmarks/quantlib/monte_carlo_validation.py",
+      "seconds": 2.61,
+      "status": "passed",
+      "title": "Monte Carlo, antithetic and control variate vs the analytic oracle"
+    },
+    {
+      "artifact": "benchmarks/quantlib/results/path_dependent_vs_quantlib.json",
+      "artifact_sha256": "4695ec5027c6470aec30e4659ec1d06c16c2d65893d3b382ca2ace2c30da41c6",
+      "command": "uv run python -m quantrisk.benchmarks.quantlib.path_dependent_validation",
+      "generated_at_utc": "2026-10-24T03:08:50+00:00",
+      "key": "path_dependent_vs_quantlib",
+      "kind": "correctness_benchmark",
+      "metrics": [
+        {
+          "artifact": "benchmarks/quantlib/results/path_dependent_vs_quantlib.json",
+          "label": "worst geometric-Asian error",
+          "source_keys": [
+            "worst_relative_error",
+            "asian_geometric_closed_form"
+          ],
+          "value": 0.0005545041
+        },
+        {
+          "artifact": "benchmarks/quantlib/results/path_dependent_vs_quantlib.json",
+          "label": "worst arithmetic-Asian error",
+          "source_keys": [
+            "worst_relative_error",
+            "asian_geometric_simulated"
+          ],
+          "value": 0.002302907
+        },
+        {
+          "artifact": "benchmarks/quantlib/results/path_dependent_vs_quantlib.json",
+          "label": "worst discrete-barrier error",
+          "source_keys": [
+            "worst_relative_error",
+            "barrier_discrete"
+          ],
+          "value": 0.1402798
+        },
+        {
+          "artifact": "benchmarks/quantlib/results/path_dependent_vs_quantlib.json",
+          "label": "worst barrier (Broadie-Glasky-Kou) error",
+          "source_keys": [
+            "worst_relative_error",
+            "barrier_bgk_corrected"
+          ],
+          "value": 0.009971066
+        },
+        {
+          "artifact": "benchmarks/quantlib/results/path_dependent_vs_quantlib.json",
+          "label": "worst Heston error",
+          "source_keys": [
+            "worst_relative_error",
+            "heston_analytic"
+          ],
+          "value": 0.004467321
+        },
+        {
+          "artifact": "benchmarks/quantlib/results/path_dependent_vs_quantlib.json",
+          "label": "worst Heston xi=0 degenerate error",
+          "source_keys": [
+            "worst_relative_error",
+            "heston_degenerate"
+          ],
+          "value": 0.002094818
+        }
+      ],
+      "plot": [
+        "worst geometric-Asian error",
+        "worst arithmetic-Asian error",
+        "worst discrete-barrier error",
+        "worst barrier (Broadie-Glasky-Kou) error",
+        "worst Heston error",
+        "worst Heston xi=0 degenerate error"
+      ],
+      "reason": "",
+      "script": "python/quantrisk/benchmarks/quantlib/path_dependent_validation.py",
+      "seconds": 24.84,
+      "status": "passed",
+      "title": "Asian and barrier options, and Heston against closed forms and QuantLib"
+    },
+    {
+      "artifact": "benchmarks/pyportfolioopt/results/optimisation_vs_oracles.json",
+      "artifact_sha256": "0c1abbdbd92f3ccf16569c61cf0865dbfb5d519d8bd4cdab1653698518466446",
+      "command": "uv run python -m quantrisk.benchmarks.pyportfolioopt.optimisation_validation",
+      "generated_at_utc": "2026-10-24T03:08:56+00:00",
+      "key": "optimisation_vs_oracles",
+      "kind": "correctness_benchmark",
+      "metrics": [
+        {
+          "artifact": "benchmarks/pyportfolioopt/results/optimisation_vs_oracles.json",
+          "label": "problems solved",
+          "source_keys": [
+            "agreement",
+            "problems_solved"
+          ],
+          "value": 75
+        },
+        {
+          "artifact": "benchmarks/pyportfolioopt/results/optimisation_vs_oracles.json",
+          "label": "worst relative objective gap vs PyPortfolioOpt",
+          "source_keys": [
+            "agreement",
+            "worst_relative_objective_gap_pypfopt"
+          ],
+          "value": {
+            "assets": 12,
+            "problem": "min_cvar",
+            "seed": 7,
+            "value": 4.484265322230011e-09
+          }
+        },
+        {
+          "artifact": "benchmarks/pyportfolioopt/results/optimisation_vs_oracles.json",
+          "label": "worst relative objective gap vs cvxpy",
+          "source_keys": [
+            "agreement",
+            "worst_relative_objective_gap_cvxpy"
+          ],
+          "value": {
+            "assets": 12,
+            "problem": "min_cvar",
+            "seed": 7,
+            "value": 4.484265322230011e-09
+          }
+        },
+        {
+          "artifact": "benchmarks/pyportfolioopt/results/optimisation_vs_oracles.json",
+          "label": "worst weight difference vs cvxpy",
+          "source_keys": [
+            "agreement",
+            "worst_weight_difference_cvxpy"
+          ],
+          "value": {
+            "assets": 12,
+            "problem": "min_cvar",
+            "seed": 7,
+            "value": 4.662630543883495e-07
+          }
+        },
+        {
+          "artifact": "benchmarks/pyportfolioopt/results/optimisation_vs_oracles.json",
+          "label": "worst budget residual",
+          "source_keys": [
+            "agreement",
+            "worst_budget_residual"
+          ],
+          "value": 1.4495071809506044e-12
+        },
+        {
+          "artifact": "benchmarks/pyportfolioopt/results/optimisation_vs_oracles.json",
+          "label": "worst bound violation",
+          "source_keys": [
+            "agreement",
+            "worst_bound_violation"
+          ],
+          "value": 0.0
+        }
+      ],
+      "plot": [
+        "worst relative objective gap vs cvxpy",
+        "worst weight difference vs cvxpy"
+      ],
+      "reason": "",
+      "script": "python/quantrisk/benchmarks/pyportfolioopt/optimisation_validation.py",
+      "seconds": 5.144,
+      "status": "passed",
+      "title": "Mean-variance, max-Sharpe, risk parity and CVaR vs PyPortfolioOpt and cvxpy"
+    },
+    {
+      "artifact": "benchmarks/performance/results/monte_carlo_speed.json",
+      "artifact_sha256": "8b4d83bd6d0c83a03cf7e06b045938d39e0d205eff9eadb286ed5a06343e8241",
+      "command": "uv run python -m quantrisk.benchmarks.performance.monte_carlo_speed",
+      "generated_at_utc": "2026-10-24T03:08:57+00:00",
+      "key": "mc_speed",
+      "kind": "performance_benchmark",
+      "metrics": [
+        {
+          "artifact": "benchmarks/performance/results/monte_carlo_speed.json",
+          "label": "speedup vs pure Python (mean)",
+          "source_keys": [
+            "speedup_vs_pure_python"
+          ],
+          "value": 7.8918487154389965
+        },
+        {
+          "artifact": "benchmarks/performance/results/monte_carlo_speed.json",
+          "label": "speedup vs NumPy (mean)",
+          "source_keys": [
+            "speedup_vs_numpy"
+          ],
+          "value": 0.43788301755612435
+        },
+        {
+          "artifact": "benchmarks/performance/results/monte_carlo_speed.json",
+          "label": "standard error vs analytic, C++",
+          "source_keys": [
+            "z_score_vs_analytic",
+            "cpp"
+          ],
+          "value": 0.5370189339461992
+        }
+      ],
+      "plot": [],
+      "reason": "",
+      "script": "python/quantrisk/benchmarks/performance/monte_carlo_speed.py",
+      "seconds": 0.517,
+      "status": "passed",
+      "title": "C++ Monte Carlo throughput against NumPy and pure Python on one machine"
+    },
+    {
+      "artifact": "experiments/pricing_validation/results/summary.json",
+      "artifact_sha256": "e1135bdc07f54d32466e29a7eebd7a0aee4af59f54f7308032e72bfe6fbc36e8",
+      "command": "uv run python -m quantrisk.experiments.pricing_validation",
+      "generated_at_utc": "2026-10-24T03:08:58+00:00",
+      "key": "pricing_grid",
+      "kind": "statistical_experiment",
+      "metrics": [
+        {
+          "artifact": "experiments/pricing_validation/results/summary.json",
+          "label": "worst put-call parity residual",
+          "source_keys": [
+            "worst_put_call_parity_residual"
+          ],
+          "value": 7.993606e-15
+        },
+        {
+          "artifact": "experiments/pricing_validation/results/summary.json",
+          "label": "worst analytic-vs-finite-difference delta",
+          "source_keys": [
+            "worst_analytic_vs_finite_difference_delta"
+          ],
+          "value": 0.0001169601
+        },
+        {
+          "artifact": "experiments/pricing_validation/results/summary.json",
+          "label": "CRR convergence slope, ATM call",
+          "source_keys": [
+            "crr_convergence_slope",
+            "atm_call"
+          ],
+          "value": {
+            "deviation_from_theory": 0.005949572201087161,
+            "deviations_in_standard_errors": 1.9029798278458296,
+            "expected_slope": -1.0,
+            "slope": -0.9940504277989128,
+            "standard_error": 0.0031264504825687343
+          }
+        },
+        {
+          "artifact": "experiments/pricing_validation/results/summary.json",
+          "label": "lattice rows",
+          "source_keys": [
+            "lattice_rows"
+          ],
+          "value": 32
+        }
+      ],
+      "plot": [],
+      "reason": "",
+      "script": "python/quantrisk/experiments/pricing_validation/__main__.py",
+      "seconds": 1.508,
+      "status": "passed",
+      "title": "Pricing surface, put-call parity and lattice convergence order"
+    },
+    {
+      "artifact": "experiments/monte_carlo_convergence/results/summary.json",
+      "artifact_sha256": "77e012f723747ed3957eb4a03d0581d78129ed36af4d84557b6aba3f4349f152",
+      "command": "uv run python -m quantrisk.experiments.monte_carlo_convergence",
+      "generated_at_utc": "2026-10-24T03:09:03+00:00",
+      "key": "mc_convergence",
+      "kind": "statistical_experiment",
+      "metrics": [
+        {
+          "artifact": "experiments/monte_carlo_convergence/results/summary.json",
+          "label": "coverage intervals inside the binomial band",
+          "source_keys": [
+            "coverage_intervals_inside_binomial_band"
+          ],
+          "value": "12/12"
+        },
+        {
+          "artifact": "experiments/monte_carlo_convergence/results/summary.json",
+          "label": "fitted convergence slope, ATM call",
+          "source_keys": [
+            "convergence_slope_fit",
+            "atm_call",
+            "slope"
+          ],
+          "value": -0.6140945056079952
+        },
+        {
+          "artifact": "experiments/monte_carlo_convergence/results/summary.json",
+          "label": "coverage rows",
+          "source_keys": [
+            "coverage_rows"
+          ],
+          "value": 12
+        },
+        {
+          "artifact": "experiments/monte_carlo_convergence/results/summary.json",
+          "label": "convergence rows",
+          "source_keys": [
+            "convergence_rows"
+          ],
+          "value": 24
+        }
+      ],
+      "plot": [],
+      "reason": "",
+      "script": "python/quantrisk/experiments/monte_carlo_convergence/__main__.py",
+      "seconds": 4.473,
+      "status": "passed",
+      "title": "1/sqrt(N) convergence and confidence-interval coverage of the MC engine"
+    },
+    {
+      "artifact": "experiments/variance_reduction/results/summary.json",
+      "artifact_sha256": "8cbac14ea5b6e47d9bfacc346bf305917a98491e64de87f6bf22baad4c26121d",
+      "command": "uv run python -m quantrisk.experiments.variance_reduction",
+      "generated_at_utc": "2026-10-24T03:09:05+00:00",
+      "key": "variance_reduction",
+      "kind": "statistical_experiment",
+      "metrics": [
+        {
+          "artifact": "experiments/variance_reduction/results/summary.json",
+          "label": "worst MSE reduction among the variance-reduced cells",
+          "source_keys": [
+            "worst_mse_reduction_vs_plain"
+          ],
+          "value": 1.1155
+        },
+        {
+          "artifact": "experiments/variance_reduction/results/summary.json",
+          "label": "replications per cell",
+          "source_keys": [
+            "seeds"
+          ],
+          "value": 40
+        }
+      ],
+      "plot": [],
+      "reason": "",
+      "script": "python/quantrisk/experiments/variance_reduction/__main__.py",
+      "seconds": 1.858,
+      "status": "passed",
+      "title": "Antithetic and control-variate gains on out-of-sample mean squared error"
+    },
+    {
+      "artifact": "experiments/var_backtesting/results/var_backtesting_validation.json",
+      "artifact_sha256": "5748299de01c7c90592e06737b9386d4447668f970d90d08966a4d19f722e3a8",
+      "command": "uv run python -m quantrisk.experiments.var_backtesting",
+      "generated_at_utc": "2026-10-24T03:09:34+00:00",
+      "key": "var_backtesting",
+      "kind": "statistical_experiment",
+      "metrics": [
+        {
+          "artifact": "experiments/var_backtesting/results/var_backtesting_validation.json",
+          "label": "Kupiec reject rate, calibrated, 95%",
+          "source_keys": [
+            "headline",
+            "calibrated_kupiec_reject_rate"
+          ],
+          "value": 0.0505
+        },
+        {
+          "artifact": "experiments/var_backtesting/results/var_backtesting_validation.json",
+          "label": "Kupiec reject rate on clustered data",
+          "source_keys": [
+            "headline",
+            "clustered_kupiec_reject_rate"
+          ],
+          "value": 0.12
+        },
+        {
+          "artifact": "experiments/var_backtesting/results/var_backtesting_validation.json",
+          "label": "Gaussian 95% VaR bias at n=250",
+          "source_keys": [
+            "headline",
+            "gaussian_95_var_bias_at_n250"
+          ],
+          "value": -8.227841055168106e-05
+        },
+        {
+          "artifact": "experiments/var_backtesting/results/var_backtesting_validation.json",
+          "label": "bootstrap coverage, block design on clustered data",
+          "source_keys": [
+            "headline",
+            "block_design_clustered_data_coverage"
+          ],
+          "value": 0.6925
+        }
+      ],
+      "plot": [],
+      "reason": "",
+      "script": "python/quantrisk/experiments/var_backtesting/__main__.py",
+      "seconds": 29.243,
+      "status": "passed",
+      "title": "VaR/ES estimator bias, Kupiec and Christoffersen size and power, bootstrap coverage"
+    },
+    {
+      "artifact": "experiments/portfolio_optimization/results/portfolio_optimisation_study.json",
+      "artifact_sha256": "f498d5fb859ff45fc8b7cb5de9ce2a64c4ce152c98dcc6b1fa7b441926ea7caa",
+      "command": "uv run python -m quantrisk.experiments.portfolio_optimization",
+      "generated_at_utc": "2026-10-24T03:09:37+00:00",
+      "key": "portfolio_estimation_cost",
+      "kind": "statistical_experiment",
+      "metrics": [
+        {
+          "artifact": "experiments/portfolio_optimization/results/portfolio_optimisation_study.json",
+          "label": "portfolios evaluated",
+          "source_keys": [
+            "data",
+            "portfolios_evaluated"
+          ],
+          "value": 1119
+        },
+        {
+          "artifact": "experiments/portfolio_optimization/results/portfolio_optimisation_study.json",
+          "label": "windows solved",
+          "source_keys": [
+            "data",
+            "windows_solved"
+          ],
+          "value": 373
+        },
+        {
+          "artifact": "experiments/portfolio_optimization/results/portfolio_optimisation_study.json",
+          "label": "worst cell",
+          "source_keys": [
+            "headline",
+            "worst_cell"
+          ],
+          "value": [
+            "window_40/ewma",
+            1.2559687119351408
+          ]
+        },
+        {
+          "artifact": "experiments/portfolio_optimization/results/portfolio_optimisation_study.json",
+          "label": "best cell",
+          "source_keys": [
+            "headline",
+            "best_cell"
+          ],
+          "value": [
+            "window_125/sample",
+            1.1326097624215163
+          ]
+        }
+      ],
+      "plot": [],
+      "reason": "",
+      "script": "python/quantrisk/experiments/portfolio_optimization/__main__.py",
+      "seconds": 2.86,
+      "status": "passed",
+      "title": "Rolling-origin forward variance each covariance estimator costs an optimiser"
+    },
+    {
+      "artifact": "experiments/linearisation_error_bound/results/linearisation_error_bound.json",
+      "artifact_sha256": "7262e4ac11c059941f74f71532a4d8df29cab24e9c186658ff8521a56f9d7005",
+      "command": "uv run python -m quantrisk.experiments.linearisation_error_bound",
+      "generated_at_utc": "2026-10-24T03:09:42+00:00",
+      "key": "linearisation_error_bound",
+      "kind": "statistical_experiment",
+      "metrics": [
+        {
+          "artifact": "experiments/linearisation_error_bound/results/linearisation_error_bound.json",
+          "label": "all predictions held",
+          "source_keys": [
+            "headline",
+            "all_predictions_held"
+          ],
+          "value": true
+        },
+        {
+          "artifact": "experiments/linearisation_error_bound/results/linearisation_error_bound.json",
+          "label": "tightest |R|/bound away from the remainder zero",
+          "source_keys": [
+            "headline",
+            "bound_tightest_ratio_away_from_the_remainder_zero"
+          ],
+          "value": 0.28415443429907494
+        },
+        {
+          "artifact": "experiments/linearisation_error_bound/results/linearisation_error_bound.json",
+          "label": "loosest |R|/bound",
+          "source_keys": [
+            "headline",
+            "bound_loosest_ratio"
+          ],
+          "value": 0.9962407108335503
+        },
+        {
+          "artifact": "experiments/linearisation_error_bound/results/linearisation_error_bound.json",
+          "label": "dense shocks tested",
+          "source_keys": [
+            "headline",
+            "dense_shocks_tested"
+          ],
+          "value": 600
+        },
+        {
+          "artifact": "experiments/linearisation_error_bound/results/linearisation_error_bound.json",
+          "label": "Lagrange inclusion violations, dense sweep",
+          "source_keys": [
+            "headline",
+            "lagrange_inclusion_violations_dense"
+          ],
+          "value": 0
+        },
+        {
+          "artifact": "experiments/linearisation_error_bound/results/linearisation_error_bound.json",
+          "label": "cubic slope, widest window, down",
+          "source_keys": [
+            "headline",
+            "fitted_cubic_slope_widest_window_down"
+          ],
+          "value": 2.97101650088727
+        },
+        {
+          "artifact": "experiments/linearisation_error_bound/results/linearisation_error_bound.json",
+          "label": "cubic slope, narrowest window, down",
+          "source_keys": [
+            "headline",
+            "fitted_cubic_slope_narrowest_window_down"
+          ],
+          "value": 2.9987851879029637
+        },
+        {
+          "artifact": "experiments/linearisation_error_bound/results/linearisation_error_bound.json",
+          "label": "cubic slope, narrowest window, up",
+          "source_keys": [
+            "headline",
+            "fitted_cubic_slope_narrowest_window_up"
+          ],
+          "value": 3.0012094238933376
+        },
+        {
+          "artifact": "experiments/linearisation_error_bound/results/linearisation_error_bound.json",
+          "label": "leading-term error at the smallest swept move",
+          "source_keys": [
+            "headline",
+            "leading_term_relative_error_at_smallest_move"
+          ],
+          "value": 0.003759289166449742
+        },
+        {
+          "artifact": "experiments/linearisation_error_bound/results/linearisation_error_bound.json",
+          "label": "quartic correction predicted by the closed forms",
+          "source_keys": [
+            "headline",
+            "quartic_correction_predicted_S_V4_over_4_V3"
+          ],
+          "value": 3.7523607134282404
+        },
+        {
+          "artifact": "experiments/linearisation_error_bound/results/linearisation_error_bound.json",
+          "label": "book third derivative at the base spot",
+          "source_keys": [
+            "headline",
+            "book_speed_at_base_spot"
+          ],
+          "value": -6.92241371328431
+        },
+        {
+          "artifact": "experiments/linearisation_error_bound/results/linearisation_error_bound.json",
+          "label": "third derivative crosses zero at down move",
+          "source_keys": [
+            "headline",
+            "aggregate_speed_crosses_zero_at_move"
+          ],
+          "value": 0.05451264134239392
+        },
+        {
+          "artifact": "experiments/linearisation_error_bound/results/linearisation_error_bound.json",
+          "label": "remainder crosses zero at down move",
+          "source_keys": [
+            "headline",
+            "predicted_remainder_zero_at_move"
+          ],
+          "value": 0.21144665599988494
+        }
+      ],
+      "plot": [],
+      "reason": "",
+      "script": "python/quantrisk/experiments/linearisation_error_bound/__main__.py",
+      "seconds": 5.642,
+      "status": "passed",
+      "title": "Taylor remainder bound for the delta-gamma stress map, and its sign change"
+    },
+    {
+      "artifact": "experiments/two_factor_error_bound/results/two_factor_bound.json",
+      "artifact_sha256": "d8aac86b6c757ab5893acf0d0bf0d8f02eb5df244d20de229a1554849d34ffcf",
+      "command": "uv run python -m quantrisk.experiments.two_factor_error_bound",
+      "generated_at_utc": "2026-10-24T03:09:51+00:00",
+      "key": "two_factor_error_bound",
+      "kind": "statistical_experiment",
+      "metrics": [
+        {
+          "artifact": "experiments/two_factor_error_bound/results/two_factor_bound.json",
+          "label": "joint shocks swept",
+          "source_keys": [
+            "headline",
+            "joint_shocks_swept"
+          ],
+          "value": 132
+        },
+        {
+          "artifact": "experiments/two_factor_error_bound/results/two_factor_bound.json",
+          "label": "Lagrange inclusion violations",
+          "source_keys": [
+            "headline",
+            "inclusions_violated"
+          ],
+          "value": 0
+        },
+        {
+          "artifact": "experiments/two_factor_error_bound/results/two_factor_bound.json",
+          "label": "error-vs-shock-size slope, crash ray, narrowest window",
+          "source_keys": [
+            "headline",
+            "slope_of_error_against_shock_size",
+            "crash (equity down, vol up)"
+          ],
+          "value": 1.997543839843275
+        },
+        {
+          "artifact": "experiments/two_factor_error_bound/results/two_factor_bound.json",
+          "label": "error-vs-shock-size slope, aligned ray, narrowest window",
+          "source_keys": [
+            "headline",
+            "slope_of_error_against_shock_size",
+            "aligned (equity up, vol up)"
+          ],
+          "value": 1.9957085476116714
+        },
+        {
+          "artifact": "experiments/two_factor_error_bound/results/two_factor_bound.json",
+          "label": "slope for a pure spot shock",
+          "source_keys": [
+            "headline",
+            "slope_for_a_pure_spot_shock"
+          ],
+          "value": 3.000915211275971
+        },
+        {
+          "artifact": "experiments/two_factor_error_bound/results/two_factor_bound.json",
+          "label": "published risk_off error",
+          "source_keys": [
+            "headline",
+            "published_error"
+          ],
+          "value": -5320.792367571179
+        },
+        {
+          "artifact": "experiments/two_factor_error_bound/results/two_factor_bound.json",
+          "label": "risk_off interval excludes zero",
+          "source_keys": [
+            "headline",
+            "published_interval_excludes_zero"
+          ],
+          "value": true
+        },
+        {
+          "artifact": "experiments/two_factor_error_bound/results/two_factor_bound.json",
+          "label": "largest cubic over the NET quadratic at risk_off",
+          "source_keys": [
+            "headline",
+            "largest_cubic_over_net_quadratic"
+          ],
+          "value": 10.663161212533256
+        },
+        {
+          "artifact": "experiments/two_factor_error_bound/results/two_factor_bound.json",
+          "label": "largest cubic over the quadratic MAGNITUDES at risk_off",
+          "source_keys": [
+            "headline",
+            "largest_cubic_over_quadratic_magnitudes"
+          ],
+          "value": 7.408318042981539
+        },
+        {
+          "artifact": "experiments/two_factor_error_bound/results/two_factor_bound.json",
+          "label": "dominant omitted term",
+          "source_keys": [
+            "headline",
+            "dominant_omitted_term"
+          ],
+          "value": "cubic_gamma_sigma"
+        },
+        {
+          "artifact": "experiments/two_factor_error_bound/results/two_factor_bound.json",
+          "label": "error over the closed-form quadratic at risk_off",
+          "source_keys": [
+            "headline",
+            "quadratic_prediction_ratio_at_published_size"
+          ],
+          "value": -6.752602649938188
+        }
+      ],
+      "plot": [],
+      "reason": "",
+      "script": "python/quantrisk/experiments/two_factor_error_bound/__main__.py",
+      "seconds": 8.466,
+      "status": "passed",
+      "title": "What a joint spot-and-volatility shock costs the delta-gamma-vega stress map"
+    },
+    {
+      "artifact": "experiments/stress_testing/results/stress_testing_study.json",
+      "artifact_sha256": "51ae1a6848b9f31571c84c7f511006f8e3dac669d8cf98d4101b34abdd18519e",
+      "command": "uv run python -m quantrisk.experiments.stress_testing",
+      "generated_at_utc": "2026-10-24T03:09:55+00:00",
+      "key": "stress_testing",
+      "kind": "statistical_experiment",
+      "metrics": [
+        {
+          "artifact": "experiments/stress_testing/results/stress_testing_study.json",
+          "label": "worst factor attribution residual",
+          "source_keys": [
+            "attribution_closure",
+            "worst_factor_residual"
+          ],
+          "value": 0.0
+        },
+        {
+          "artifact": "experiments/stress_testing/results/stress_testing_study.json",
+          "label": "worst position attribution residual",
+          "source_keys": [
+            "attribution_closure",
+            "worst_position_residual"
+          ],
+          "value": 0.0
+        },
+        {
+          "artifact": "experiments/stress_testing/results/stress_testing_study.json",
+          "label": "relative linearisation error after a 40% equity fall",
+          "source_keys": [
+            "linearisation",
+            "error_at_40pct"
+          ],
+          "value": 0.4884858574397606
+        },
+        {
+          "artifact": "experiments/stress_testing/results/stress_testing_study.json",
+          "label": "worst VaR decomposition residual",
+          "source_keys": [
+            "decomposition",
+            "worst_residual"
+          ],
+          "value": 0.0
+        }
+      ],
+      "plot": [],
+      "reason": "",
+      "script": "python/quantrisk/experiments/stress_testing/__main__.py",
+      "seconds": 4.383,
+      "status": "passed",
+      "title": "Stress reversals, attribution closure and delta-gamma linearisation error"
+    },
+    {
+      "artifact": "experiments/real_data_risk_study/results/real_data_risk_study.json",
+      "artifact_sha256": "c5686465f246dfecfa12dd638da8dbc85678d132f3587ef4ed14e4b5cdc7a0f8",
+      "command": "uv run python -m quantrisk.experiments.real_data_risk_study",
+      "generated_at_utc": "2026-10-24T03:09:57+00:00",
+      "key": "real_data_risk_study",
+      "kind": "statistical_experiment",
+      "metrics": [
+        {
+          "artifact": "experiments/real_data_risk_study/results/real_data_risk_study.json",
+          "label": "out-of-sample evaluation rows",
+          "source_keys": [
+            "headline",
+            "evaluation_rows"
+          ],
+          "value": 586
+        },
+        {
+          "artifact": "experiments/real_data_risk_study/results/real_data_risk_study.json",
+          "label": "Gaussian 99% realised violation rate",
+          "source_keys": [
+            "headline",
+            "gaussian_99_realised_violation_rate"
+          ],
+          "value": 0.020477815699658702
+        },
+        {
+          "artifact": "experiments/real_data_risk_study/results/real_data_risk_study.json",
+          "label": "Gaussian 99% exact interval excludes nominal",
+          "source_keys": [
+            "headline",
+            "gaussian_99_exact_interval_excludes_nominal"
+          ],
+          "value": true
+        },
+        {
+          "artifact": "experiments/real_data_risk_study/results/real_data_risk_study.json",
+          "label": "historical 99% realised violation rate",
+          "source_keys": [
+            "headline",
+            "historical_99_realised_violation_rate"
+          ],
+          "value": 0.013651877133105802
+        },
+        {
+          "artifact": "experiments/real_data_risk_study/results/real_data_risk_study.json",
+          "label": "violations",
+          "source_keys": [
+            "headline",
+            "violations"
+          ],
+          "value": 37
+        },
+        {
+          "artifact": "experiments/real_data_risk_study/results/real_data_risk_study.json",
+          "label": "Kupiec p-value",
+          "source_keys": [
+            "headline",
+            "kupiec_p_value"
+          ],
+          "value": 0.16008251975226917
+        },
+        {
+          "artifact": "experiments/real_data_risk_study/results/real_data_risk_study.json",
+          "label": "Christoffersen independence p-value",
+          "source_keys": [
+            "headline",
+            "christoffersen_independence_p_value"
+          ],
+          "value": 0.2865326755746017
+        },
+        {
+          "artifact": "experiments/real_data_risk_study/results/real_data_risk_study.json",
+          "label": "Christoffersen conditional coverage p-value",
+          "source_keys": [
+            "headline",
+            "christoffersen_conditional_coverage_p_value"
+          ],
+          "value": 0.21126454823489627
+        },
+        {
+          "artifact": "experiments/real_data_risk_study/results/real_data_risk_study.json",
+          "label": "violation run-test z",
+          "source_keys": [
+            "headline",
+            "run_test_z"
+          ],
+          "value": -1.1694010458450064
+        },
+        {
+          "artifact": "experiments/real_data_risk_study/results/real_data_risk_study.json",
+          "label": "block/iid bootstrap SE ratio",
+          "source_keys": [
+            "headline",
+            "block_over_iid_bootstrap_se_ratio"
+          ],
+          "value": 1.0720316821453646
+        },
+        {
+          "artifact": "experiments/real_data_risk_study/results/real_data_risk_study.json",
+          "label": "covariance ranking, best to worst",
+          "source_keys": [
+            "headline",
+            "covariance_ranking_best_to_worst"
+          ],
+          "value": [
+            "ewma",
+            "sample",
+            "shrinkage"
+          ]
+        }
+      ],
+      "plot": [],
+      "reason": "",
+      "script": "python/quantrisk/experiments/real_data_risk_study/__main__.py",
+      "seconds": 2.155,
+      "status": "passed",
+      "title": "Phase 5/6 estimator conclusions re-run on real daily market observations"
+    },
+    {
+      "artifact": "experiments/restrike_gamma_map/results/restrike_gamma_map.json",
+      "artifact_sha256": "c69b6b438124e898d63743adebe1080cd3c467923a1e3539f5faabb279c7143d",
+      "command": "uv run python -m quantrisk.experiments.restrike_gamma_map",
+      "generated_at_utc": "2026-10-24T03:09:58+00:00",
+      "key": "restrike_gamma_map",
+      "kind": "statistical_experiment",
+      "metrics": [
+        {
+          "artifact": "experiments/restrike_gamma_map/results/restrike_gamma_map.json",
+          "label": "grid cells with a volatility move",
+          "source_keys": [
+            "headline",
+            "cells_with_a_volatility_move"
+          ],
+          "value": 120
+        },
+        {
+          "artifact": "experiments/restrike_gamma_map/results/restrike_gamma_map.json",
+          "label": "cells the re-strike improves",
+          "source_keys": [
+            "headline",
+            "cells_where_restrike_reduces_abs_error"
+          ],
+          "value": 75
+        },
+        {
+          "artifact": "experiments/restrike_gamma_map/results/restrike_gamma_map.json",
+          "label": "share of cells improved",
+          "source_keys": [
+            "headline",
+            "share_improved"
+          ],
+          "value": 0.625
+        },
+        {
+          "artifact": "experiments/restrike_gamma_map/results/restrike_gamma_map.json",
+          "label": "value-weighted error reduction",
+          "source_keys": [
+            "headline",
+            "value_weighted_reduction"
+          ],
+          "value": 0.37041748011367315
+        },
+        {
+          "artifact": "experiments/restrike_gamma_map/results/restrike_gamma_map.json",
+          "label": "worst error factor after over before",
+          "source_keys": [
+            "headline",
+            "worst_error_factor_after_over_before"
+          ],
+          "value": 141.97742681157987
+        },
+        {
+          "artifact": "experiments/restrike_gamma_map/results/restrike_gamma_map.json",
+          "label": "published risk_off error, shipped map",
+          "source_keys": [
+            "headline",
+            "published_error_base"
+          ],
+          "value": -5320.792367571179
+        },
+        {
+          "artifact": "experiments/restrike_gamma_map/results/restrike_gamma_map.json",
+          "label": "published risk_off error, re-struck gamma",
+          "source_keys": [
+            "headline",
+            "published_error_gamma_restrike"
+          ],
+          "value": 1937.722509756888
+        },
+        {
+          "artifact": "experiments/restrike_gamma_map/results/restrike_gamma_map.json",
+          "label": "fraction of the named cubic removed",
+          "source_keys": [
+            "headline",
+            "published_fraction_of_local_term_removed"
+          ],
+          "value": 0.8638864836855366
+        },
+        {
+          "artifact": "experiments/restrike_gamma_map/results/restrike_gamma_map.json",
+          "label": "doubled-error cells explained by cancellation",
+          "source_keys": [
+            "headline",
+            "of_those_the_base_error_was_smaller_than_the_removed_term"
+          ],
+          "value": 20
+        },
+        {
+          "artifact": "experiments/restrike_gamma_map/results/restrike_gamma_map.json",
+          "label": "nearest-zero prediction error, worst column",
+          "source_keys": [
+            "headline",
+            "nearest_zero_distance_max"
+          ],
+          "value": 0.09341752441547391
+        },
+        {
+          "artifact": "experiments/restrike_gamma_map/results/restrike_gamma_map.json",
+          "label": "cells where the naive full re-strike is worse",
+          "source_keys": [
+            "headline",
+            "all_restrike_worse_than_gamma_only"
+          ],
+          "value": 116
+        }
+      ],
+      "plot": [],
+      "reason": "",
+      "script": "python/quantrisk/experiments/restrike_gamma_map/__main__.py",
+      "seconds": 0.489,
+      "status": "passed",
+      "title": "What re-striking gamma at the shocked volatility actually buys the stress map"
+    },
+    {
+      "artifact": "experiments/fourth_order_crossing_map/results/fourth_order_crossing_map.json",
+      "artifact_sha256": "7a251a509edd9a7fff03d7fdd23ba296fb23a4cb01a5e3673bb6dc1a4c3fbf5a",
+      "command": "uv run python -m quantrisk.experiments.fourth_order_crossing_map",
+      "generated_at_utc": "2026-10-24T03:09:58.909295+00:00",
+      "key": "fourth_order_crossing_map",
+      "kind": "statistical_experiment",
+      "metrics": [
+        {
+          "artifact": "experiments/fourth_order_crossing_map/results/fourth_order_crossing_map.json",
+          "label": "delta columns swept",
+          "source_keys": [
+            "headline",
+            "columns_swept"
+          ],
+          "value": 12
+        },
+        {
+          "artifact": "experiments/fourth_order_crossing_map/results/fourth_order_crossing_map.json",
+          "label": "priced zeros across the columns",
+          "source_keys": [
+            "headline",
+            "measured_zeros_total"
+          ],
+          "value": 13
+        },
+        {
+          "artifact": "experiments/fourth_order_crossing_map/results/fourth_order_crossing_map.json",
+          "label": "cubic truncation zeros",
+          "source_keys": [
+            "headline",
+            "cubic_zeros_total"
+          ],
+          "value": 14
+        },
+        {
+          "artifact": "experiments/fourth_order_crossing_map/results/fourth_order_crossing_map.json",
+          "label": "quartic truncation zeros",
+          "source_keys": [
+            "headline",
+            "quartic_zeros_total"
+          ],
+          "value": 14
+        },
+        {
+          "artifact": "experiments/fourth_order_crossing_map/results/fourth_order_crossing_map.json",
+          "label": "columns where the cubic mis-counts the crossings",
+          "source_keys": [
+            "headline",
+            "columns_where_the_cubic_zero_count_disagrees"
+          ],
+          "value": 3
+        },
+        {
+          "artifact": "experiments/fourth_order_crossing_map/results/fourth_order_crossing_map.json",
+          "label": "columns where the quartic mis-counts the crossings",
+          "source_keys": [
+            "headline",
+            "columns_where_the_quartic_zero_count_disagrees"
+          ],
+          "value": 1
+        },
+        {
+          "artifact": "experiments/fourth_order_crossing_map/results/fourth_order_crossing_map.json",
+          "label": "worst crossing distance, cubic, |delta| <= 0.15",
+          "source_keys": [
+            "headline",
+            "fits",
+            "cubic_distance_max_within_the_widened_limit"
+          ],
+          "value": 0.018873008297375794
+        },
+        {
+          "artifact": "experiments/fourth_order_crossing_map/results/fourth_order_crossing_map.json",
+          "label": "worst crossing distance, quartic, |delta| <= 0.15",
+          "source_keys": [
+            "headline",
+            "fits",
+            "quartic_distance_max_within_the_widened_limit"
+          ],
+          "value": 0.0016208684077405958
+        },
+        {
+          "artifact": "experiments/fourth_order_crossing_map/results/fourth_order_crossing_map.json",
+          "label": "radius improvement factor at the widened limit",
+          "source_keys": [
+            "headline",
+            "fits",
+            "improvement_factor_at_the_widened_limit"
+          ],
+          "value": 11.643763434000027
+        },
+        {
+          "artifact": "experiments/fourth_order_crossing_map/results/fourth_order_crossing_map.json",
+          "label": "residual slope after the cubic",
+          "source_keys": [
+            "headline",
+            "fits",
+            "residual_slope_cubic_span"
+          ],
+          "value": [
+            3.9571222893251297,
+            4.366457010912464
+          ]
+        },
+        {
+          "artifact": "experiments/fourth_order_crossing_map/results/fourth_order_crossing_map.json",
+          "label": "residual slope after the quartic",
+          "source_keys": [
+            "headline",
+            "fits",
+            "residual_slope_quartic_span"
+          ],
+          "value": [
+            4.72943587528355,
+            5.014405385241662
+          ]
+        },
+        {
+          "artifact": "experiments/fourth_order_crossing_map/results/fourth_order_crossing_map.json",
+          "label": "risk_off error, quartic truncation relative",
+          "source_keys": [
+            "headline",
+            "published_base_quartic_relative_error"
+          ],
+          "value": -0.16190775137244204
+        }
+      ],
+      "plot": [],
+      "reason": "",
+      "script": "python/quantrisk/experiments/fourth_order_crossing_map/__main__.py",
+      "seconds": 0.375,
+      "status": "passed",
+      "title": "How far a fourth-order truncation predicts the stress map's crossing"
+    },
+    {
+      "artifact": "experiments/second_book_crossing_map/results/second_book_crossing_map.json",
+      "artifact_sha256": "a72524d2d0c32fd382f9da19b59d65cc9dd7dc1983c98bc00ec02abc4d2a0def",
+      "command": "uv run python -m quantrisk.experiments.second_book_crossing_map",
+      "generated_at_utc": "2026-10-24T03:10:21.067950+00:00",
+      "key": "second_book_crossing_map",
+      "kind": "statistical_experiment",
+      "metrics": [
+        {
+          "artifact": "experiments/second_book_crossing_map/results/second_book_crossing_map.json",
+          "label": "books measured",
+          "source_keys": [
+            "headline",
+            "books_measured"
+          ],
+          "value": 5
+        },
+        {
+          "artifact": "experiments/second_book_crossing_map/results/second_book_crossing_map.json",
+          "label": "published ladder, cubic radius",
+          "source_keys": [
+            "headline",
+            "published_control_cubic"
+          ],
+          "value": 0.05
+        },
+        {
+          "artifact": "experiments/second_book_crossing_map/results/second_book_crossing_map.json",
+          "label": "published ladder, quartic radius",
+          "source_keys": [
+            "headline",
+            "published_control_quartic"
+          ],
+          "value": 0.15
+        },
+        {
+          "artifact": "experiments/second_book_crossing_map/results/second_book_crossing_map.json",
+          "label": "books the quartic widens",
+          "source_keys": [
+            "headline",
+            "books_where_the_quartic_radius_is_at_least_the_cubic"
+          ],
+          "value": 5
+        },
+        {
+          "artifact": "experiments/second_book_crossing_map/results/second_book_crossing_map.json",
+          "label": "books the quartic brings closer inside the cubic radius",
+          "source_keys": [
+            "headline",
+            "books_where_the_quartic_is_closer_inside_the_cubic_radius"
+          ],
+          "value": 5
+        },
+        {
+          "artifact": "experiments/second_book_crossing_map/results/second_book_crossing_map.json",
+          "label": "radius on the book least like the published one",
+          "source_keys": [
+            "headline",
+            "radii_quartic",
+            "short-dated tight"
+          ],
+          "value": 0.05
+        },
+        {
+          "artifact": "experiments/second_book_crossing_map/results/second_book_crossing_map.json",
+          "label": "fewest columns with a priced crossing",
+          "source_keys": [
+            "headline",
+            "columns_with_a_priced_crossing_minimum"
+          ],
+          "value": 6
+        },
+        {
+          "artifact": "experiments/second_book_crossing_map/results/second_book_crossing_map.json",
+          "label": "largest difference from v1.5.0's engine call",
+          "source_keys": [
+            "control",
+            "engine_pnl_largest_absolute_difference"
+          ],
+          "value": 0.0
+        },
+        {
+          "artifact": "experiments/second_book_crossing_map/results/second_book_crossing_map.json",
+          "label": "largest difference from v1.6.0's truncation",
+          "source_keys": [
+            "control",
+            "quartic_truncation_largest_absolute_difference"
+          ],
+          "value": 0.0
+        }
+      ],
+      "plot": [],
+      "reason": "",
+      "script": "python/quantrisk/experiments/second_book_crossing_map/__main__.py",
+      "seconds": 22.133,
+      "status": "passed",
+      "title": "Does the fourth-order crossing radius hold on books other than the published one"
+    },
+    {
+      "artifact": "experiments/fifth_order_crossing_map/results/fifth_order_crossing_map.json",
+      "artifact_sha256": "37530b7fdf227a37186e8c654a4e66f305924fb08bf413e39e53bc1e39975b6b",
+      "command": "uv run python -m quantrisk.experiments.fifth_order_crossing_map",
+      "generated_at_utc": "2026-10-24T03:10:52.499465+00:00",
+      "key": "fifth_order_crossing_map",
+      "kind": "statistical_experiment",
+      "metrics": [
+        {
+          "artifact": "experiments/fifth_order_crossing_map/results/fifth_order_crossing_map.json",
+          "label": "books measured",
+          "source_keys": [
+            "headline",
+            "books_measured"
+          ],
+          "value": 5
+        },
+        {
+          "artifact": "experiments/fifth_order_crossing_map/results/fifth_order_crossing_map.json",
+          "label": "published ladder, quartic radius",
+          "source_keys": [
+            "headline",
+            "published_radius_quartic"
+          ],
+          "value": 0.15
+        },
+        {
+          "artifact": "experiments/fifth_order_crossing_map/results/fifth_order_crossing_map.json",
+          "label": "published ladder, quintic radius",
+          "source_keys": [
+            "headline",
+            "published_radius_quintic"
+          ],
+          "value": 0.2
+        },
+        {
+          "artifact": "experiments/fifth_order_crossing_map/results/fifth_order_crossing_map.json",
+          "label": "books the quintic widens",
+          "source_keys": [
+            "headline",
+            "books_widening_at_order_five"
+          ],
+          "value": 2
+        },
+        {
+          "artifact": "experiments/fifth_order_crossing_map/results/fifth_order_crossing_map.json",
+          "label": "books the quintic leaves unchanged",
+          "source_keys": [
+            "headline",
+            "books_unchanged_at_order_five"
+          ],
+          "value": 3
+        },
+        {
+          "artifact": "experiments/fifth_order_crossing_map/results/fifth_order_crossing_map.json",
+          "label": "books sitting at the swept grid edge",
+          "source_keys": [
+            "headline",
+            "books_at_grid_edge"
+          ],
+          "value": 2
+        },
+        {
+          "artifact": "experiments/fifth_order_crossing_map/results/fifth_order_crossing_map.json",
+          "label": "books the quintic brings closer inside the quartic radius",
+          "source_keys": [
+            "headline",
+            "books_with_quintic_closer_inside_the_quartic_radius"
+          ],
+          "value": 5
+        },
+        {
+          "artifact": "experiments/fifth_order_crossing_map/results/fifth_order_crossing_map.json",
+          "label": "radius on the book least like the published one",
+          "source_keys": [
+            "headline",
+            "radii_quintic",
+            "short-dated tight"
+          ],
+          "value": 0.05
+        }
+      ],
+      "plot": [],
+      "reason": "",
+      "script": "python/quantrisk/experiments/fifth_order_crossing_map/__main__.py",
+      "seconds": 31.428,
+      "status": "passed",
+      "title": "Does the crossing radius widen again at order five, on five books"
+    },
+    {
+      "artifact": "experiments/sixth_book_crossing_map/results/sixth_book_crossing_map.json",
+      "artifact_sha256": "916912571fa7ba4e90a655ff4d2c38aee8b1c687f0bfab243ba62053130c69c9",
+      "command": "uv run python -m quantrisk.experiments.sixth_book_crossing_map",
+      "generated_at_utc": "2026-10-24T03:11:42+00:00",
+      "key": "sixth_book_crossing_map",
+      "kind": "statistical_experiment",
+      "metrics": [
+        {
+          "artifact": "experiments/sixth_book_crossing_map/results/sixth_book_crossing_map.json",
+          "label": "books measured",
+          "source_keys": [
+            "headline",
+            "books_measured"
+          ],
+          "value": 6
+        },
+        {
+          "artifact": "experiments/sixth_book_crossing_map/results/sixth_book_crossing_map.json",
+          "label": "sixth book",
+          "source_keys": [
+            "headline",
+            "sixth_book"
+          ],
+          "value": "candidate T=3y sig=0.45 q=0.05"
+        },
+        {
+          "artifact": "experiments/sixth_book_crossing_map/results/sixth_book_crossing_map.json",
+          "label": "sixth book order-five-over-four ratio",
+          "source_keys": [
+            "headline",
+            "sixth_book_ratio"
+          ],
+          "value": 0.002449039099104238
+        },
+        {
+          "artifact": "experiments/sixth_book_crossing_map/results/sixth_book_crossing_map.json",
+          "label": "that ratio over the published minimum",
+          "source_keys": [
+            "headline",
+            "sixth_book_ratio_over_the_published_minimum"
+          ],
+          "value": 0.04306293256247172
+        },
+        {
+          "artifact": "experiments/sixth_book_crossing_map/results/sixth_book_crossing_map.json",
+          "label": "sixth book is a new low of the published span",
+          "source_keys": [
+            "headline",
+            "sixth_book_is_new_low_of_the_published_span"
+          ],
+          "value": true
+        },
+        {
+          "artifact": "experiments/sixth_book_crossing_map/results/sixth_book_crossing_map.json",
+          "label": "sixth book, quartic radius",
+          "source_keys": [
+            "headline",
+            "sixth_book_radii",
+            "quartic"
+          ],
+          "value": 0.3
+        },
+        {
+          "artifact": "experiments/sixth_book_crossing_map/results/sixth_book_crossing_map.json",
+          "label": "sixth book, quintic radius",
+          "source_keys": [
+            "headline",
+            "sixth_book_radii",
+            "quintic"
+          ],
+          "value": 0.3
+        },
+        {
+          "artifact": "experiments/sixth_book_crossing_map/results/sixth_book_crossing_map.json",
+          "label": "sixth book's verdict is bounded by the grid",
+          "source_keys": [
+            "headline",
+            "sixth_book_radius_verdict_is_grid_bounded"
+          ],
+          "value": true
+        },
+        {
+          "artifact": "experiments/sixth_book_crossing_map/results/sixth_book_crossing_map.json",
+          "label": "books the quintic widens",
+          "source_keys": [
+            "headline",
+            "books_widening_at_order_five"
+          ],
+          "value": 2
+        },
+        {
+          "artifact": "experiments/sixth_book_crossing_map/results/sixth_book_crossing_map.json",
+          "label": "books the quintic leaves unchanged",
+          "source_keys": [
+            "headline",
+            "books_unchanged_at_order_five"
+          ],
+          "value": 4
+        },
+        {
+          "artifact": "experiments/sixth_book_crossing_map/results/sixth_book_crossing_map.json",
+          "label": "books sitting at the swept grid edge",
+          "source_keys": [
+            "headline",
+            "books_at_grid_edge"
+          ],
+          "value": 3
+        }
+      ],
+      "plot": [],
+      "reason": "",
+      "script": "python/quantrisk/experiments/sixth_book_crossing_map/__main__.py",
+      "seconds": 49.524,
+      "status": "passed",
+      "title": "What a sixth book, chosen by the published ratio rule, says of the radius"
+    }
+  ],
+  "outputs": {
+    "figure_status": "generated"
+  },
+  "repository": {
+    "binary_git_commit": "af7595749188",
+    "git_commit": "17df062040b8",
+    "provenance": "ran from 17df062040b8 plus the uncommitted changes listed in uncommitted_paths; the extension binary was configured at af7595749188",
+    "uncommitted_paths": [
+      "benchmarks/performance/results/monte_carlo_speed.json",
+      "benchmarks/pyportfolioopt/results/optimisation_vs_oracles.json",
+      "benchmarks/quantlib/results/monte_carlo_validation.json",
+      "benchmarks/quantlib/results/path_dependent_vs_quantlib.json",
+      "benchmarks/quantlib/results/pricing_vs_quantlib.json",
+      "experiments/fifth_order_crossing_map/results/fifth_order_crossing_map.json",
+      "experiments/fourth_order_crossing_map/results/fourth_order_crossing_map.json",
+      "experiments/linearisation_error_bound/results/linearisation_error_bound.json",
+      "experiments/monte_carlo_convergence/results/convergence.csv",
+      "experiments/monte_carlo_convergence/results/summary.json",
+      "experiments/portfolio_optimization/results/portfolio_optimisation_study.json",
+      "experiments/pricing_validation/results/summary.json",
+      "experiments/real_data_risk_study/results/real_data_risk_study.json",
+      "experiments/restrike_gamma_map/results/restrike_gamma_map.json",
+      "experiments/second_book_crossing_map/results/second_book_crossing_map.json",
+      "experiments/sixth_book_crossing_map/results/sixth_book_crossing_map.json",
+      "experiments/stress_testing/results/stress_testing_study.json",
+      "experiments/two_factor_error_bound/results/two_factor_bound.json",
+      "experiments/var_backtesting/results/var_backtesting_validation.json",
+      "experiments/variance_reduction/results/summary.json",
+      "experiments/variance_reduction/results/variance_by_method.csv"
+    ],
+    "working_tree_dirty": true
+  },
+  "schema": "quantrisk-benchmark-suite/1",
+  "totals": {
+    "aggregated_only": 0,
+    "failed": 0,
+    "members": 19,
+    "passed": 19,
+    "skipped": 0,
+    "wall_seconds": 199.8
+  },
+  "trigger": "run"
+}

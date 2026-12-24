@@ -1,0 +1,82 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "quantrisk"
+version = "2.0.0"
+description = "Reproducible C++/Python engine for stochastic pricing, Monte Carlo simulation, portfolio risk, optimization and stress testing"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "QuantRisk++ contributors" }]
+keywords = ["quantitative-finance", "monte-carlo", "risk", "reproducibility"]
+dependencies = ["numpy>=1.26", "pandas>=2.0"]
+
+[project.scripts]
+# The CLI is four commands over the same functions the library exposes, so `validate`
+# checks the installed build rather than a source checkout, and `run` reaches a registered
+# study through the registry rather than a path the packaging had to learn about.
+quantrisk = "quantrisk.cli:main"
+
+[project.optional-dependencies]
+# Validation oracles. Tests that need them skip cleanly when they are absent,
+# so CI stays offline; the benchmark suite requires them.
+oracles = [
+  "scipy>=1.11",
+  "statsmodels>=0.14",
+  "QuantLib>=1.32",
+  "PyPortfolioOpt>=1.5",
+  "cvxpy>=1.4",
+  "scikit-learn>=1.4",
+]
+plot = ["matplotlib>=3.8"]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+  "mypy>=1.11",
+  "cmake>=3.26",
+  "ninja>=1.11",
+  "clang-format>=18",
+  "pybind11>=2.13",
+  "scipy>=1.11",
+  "matplotlib>=3.8",
+  # The order-five derivation runs in the gate, not only by hand: `python/quantrisk/verification/fifth_order_partials.py`
+  # is the identity check behind matrix row 21's 8.7e-58 claim, and nothing executed it before.
+  "sympy>=1.12",
+  "pyyaml>=6.0",
+]
+
+[tool.scikit-build]
+cmake.version = ">=3.26"
+ninja.version = ">=1.11"
+wheel.packages = ["python/quantrisk"]
+wheel.cmake = true
+# Keeps the CMake tree between installs so a C++ edit only relinks instead of
+# re-fetching Catch2/pybind11 from scratch.
+build-dir = "build/wheel"
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+# The repository root on `sys.path`, so a guard can import the repo tools as the package they are
+# (`from tools import ...`) instead of loading a file by path and registering it in `sys.modules`
+# by hand. Declared in config rather than in code: no test inserts into `sys.path` any more.
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+markers = [
+  "oracle: requires an external validation oracle (skipped when absent)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true

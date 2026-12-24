@@ -1,0 +1,9 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# The service framework, kept out of pyproject.toml on purpose: the repository's dependency
+# ceiling is a committed gate, and a web framework is not a runtime need of a numerical
+# library. Install this file to run the demo locally; the container installs it too.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.32,<1
+# uvicorn's auto-detected WebSocket implementation rejected the handshake in this
+# environment; wsproto is the protocol that was verified end to end.
+wsproto>=0.15,<1

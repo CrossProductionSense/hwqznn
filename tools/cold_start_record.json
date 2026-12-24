@@ -1,0 +1,109 @@
+{
+  "artifact": {
+    "bytes": 4218,
+    "relative_path": "cold-start-out/benchmarks/performance/results/monte_carlo_speed.json",
+    "sha256": "1feb1ee9abd57bacebea959447d4d5f8412cf599e6dd08631b863e0a98056a7b"
+  },
+  "build": {
+    "command": "uv build --wheel",
+    "wall_seconds": 17.535707291999643
+  },
+  "checkout": "/Users/jackson/QuantRisk++",
+  "environment": {
+    "identity": {
+      "module": "/private/var/folders/5l/nltc5k_x7_s7gx6gcls5y5s40000gn/T/quantrisk-cold-start-m542l4fa/venv/lib/python3.12/site-packages/quantrisk/__init__.py",
+      "prefix": "/private/var/folders/5l/nltc5k_x7_s7gx6gcls5y5s40000gn/T/quantrisk-cold-start-m542l4fa/venv",
+      "version": "1.9.0"
+    },
+    "machine": "arm64",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.14",
+    "venv_root": "/private/var/folders/5l/nltc5k_x7_s7gx6gcls5y5s40000gn/T/quantrisk-cold-start-m542l4fa/venv"
+  },
+  "install": {
+    "argv": [
+      "/Users/jackson/.local/bin/uv",
+      "pip",
+      "install",
+      "--python",
+      "/var/folders/5l/nltc5k_x7_s7gx6gcls5y5s40000gn/T/quantrisk-cold-start-m542l4fa/venv/bin/python",
+      "/var/folders/5l/nltc5k_x7_s7gx6gcls5y5s40000gn/T/quantrisk-cold-start-m542l4fa/dist/quantrisk-1.9.0-cp312-cp312-macosx_27_0_arm64.whl"
+    ],
+    "mode": "index",
+    "seed_reason": "",
+    "seeded": {},
+    "wall_seconds": 0.12578450000000885
+  },
+  "kept": false,
+  "probe": {
+    "invocations": 2,
+    "tally": "19 registered tasks; the third column is the extra each one needs beyond the base install; run one with `quantrisk run <id> [--out DIR]`",
+    "task_listed": true
+  },
+  "reproduction": {
+    "equal": true,
+    "fields": [
+      "analytic_reference_price",
+      "measured_prices",
+      "reported_standard_errors",
+      "paths_per_run",
+      "option"
+    ],
+    "not_compared": [
+      "results_seconds",
+      "speedup_vs_numpy",
+      "speedup_vs_pure_python",
+      "speedup_vs_pure_python_using_min"
+    ],
+    "not_compared_because": "wall-clock columns move with machine load; two runs on the same machine disagree on every one of them, so claiming their equality would be the fabrication this record exists to prevent",
+    "produced": {
+      "analytic_reference_price": 11.123761928058133,
+      "measured_prices": {
+        "cpp": 11.145962385220646,
+        "numpy": 11.1142972425847,
+        "python": 11.112294411713327
+      },
+      "option": {
+        "dividend_yield": 0.02,
+        "maturity": 1.0,
+        "rate": 0.05,
+        "spot": 100.0,
+        "strike": 100.0,
+        "type": "european_call",
+        "volatility": 0.25
+      },
+      "paths_per_run": 200000,
+      "reported_standard_errors": {
+        "cpp": 0.04134017584701437,
+        "numpy": 0.0390898062915301,
+        "python": 0.03932724740150984
+      }
+    },
+    "published_artifact": "benchmarks/performance/results/monte_carlo_speed.json"
+  },
+  "revision": "485f91a2afc11641a3078a23169007bd24b6ff2b",
+  "run": {
+    "argv": [
+      "quantrisk",
+      "run",
+      "mc_speed",
+      "--out",
+      "cold-start-out"
+    ],
+    "cwd": "/var/folders/5l/nltc5k_x7_s7gx6gcls5y5s40000gn/T/quantrisk-cold-start-m542l4fa/neutral",
+    "existing_paths_before": [],
+    "exit": 0,
+    "subprocess_invocations": 1,
+    "wall_seconds": 0.6110458749999452
+  },
+  "schema": "quantrisk-cold-start/1",
+  "vantage": "a wheel built from this tree, installed into a fresh environment and run from an empty working directory, both outside the checkout",
+  "venv": {
+    "command": "uv venv",
+    "wall_seconds": 0.028413582999746723
+  },
+  "wheel": {
+    "file": "quantrisk-1.9.0-cp312-cp312-macosx_27_0_arm64.whl",
+    "sha256": "6e769185d566b7b473fac3d716b3a8cacce33cad33c50a4a2544e030004d1f13"
+  }
+}

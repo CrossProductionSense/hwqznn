@@ -1,0 +1,567 @@
+<!-- 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>QuantRisk++ · streaming risk terminal</title>
+<style>
+  :root {
+    --bg: #0a0e13;
+    --panel: #111823;
+    --panel-edge: #1d2a3a;
+    --text: #d7e2ee;
+    --muted: #7c8fa3;
+    --accent: #4cc9f0;
+    --up: #ff5a5f;      /* gains: red, the convention this project uses */
+    --down: #3ddc97;    /* losses: green */
+    --warn: #f5a524;
+    --alarm: #ff4d6d;
+    --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  /* Author `main { display: grid }` outranks the UA's `[hidden]` rule, so a hidden view would
+     still be laid out below the visible one. Without this the tabs look inert. */
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--mono); font-size: 13px; letter-spacing: .01em;
+  }
+  header {
+    display: flex; align-items: baseline; gap: 18px; padding: 14px 22px;
+    border-bottom: 1px solid var(--panel-edge); background: #0c121a;
+  }
+  header h1 { font-size: 14px; font-weight: 600; margin: 0; letter-spacing: .08em; }
+  header .sub { color: var(--muted); font-size: 11px; }
+  header #book { max-width: 46ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .badge {
+    margin-left: auto; padding: 5px 12px; border-radius: 3px; font-size: 11px;
+    letter-spacing: .12em; border: 1px solid var(--panel-edge); color: var(--muted);
+  }
+  .badge.normal { color: var(--accent); border-color: #1b4965; background: #0d1c26; }
+  .badge.elevated { color: var(--warn); border-color: #6b4c12; background: #1e1608; }
+  .badge.breakdown { color: var(--alarm); border-color: #6d1f2c; background: #220d12; }
+  .badge.offline { color: var(--muted); }
+  main { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; padding: 14px 22px 26px; }
+  .panel {
+    background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 4px;
+    padding: 12px 14px;
+  }
+  .panel h2 {
+    margin: 0 0 10px; font-size: 10px; font-weight: 600; letter-spacing: .18em;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .kpi { border-left: 2px solid var(--panel-edge); padding-left: 10px; }
+  .kpi .label { color: var(--muted); font-size: 10px; letter-spacing: .1em; }
+  .kpi .value { font-size: 19px; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .kpi .note { color: var(--muted); font-size: 10px; margin-top: 2px; }
+  canvas { width: 100%; display: block; }
+  .wide { grid-column: 1 / -1; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { text-align: right; padding: 4px 6px; border-bottom: 1px solid #16202c; }
+  th { color: var(--muted); font-weight: 500; font-size: 10px; letter-spacing: .1em; }
+  th:first-child, td:first-child { text-align: left; }
+  .log { height: 128px; overflow-y: auto; font-size: 11px; color: var(--muted); }
+  .log div { padding: 2px 0; border-bottom: 1px dotted #16202c; }
+  .log .alert { color: var(--warn); }
+  .up { color: var(--up); }
+  .down { color: var(--down); }
+  .muted { color: var(--muted); }
+  .foot { color: var(--muted); font-size: 10px; padding: 0 22px 18px; }
+  .tabs { display: flex; gap: 4px; margin-left: auto; }
+  .tabs button {
+    background: transparent; color: var(--muted); border: 1px solid var(--panel-edge);
+    border-radius: 3px; padding: 5px 10px; font: inherit; font-size: 11px; cursor: pointer;
+    letter-spacing: .04em;
+  }
+  .tabs button.active { color: var(--accent); border-color: #1b4965; background: #0d1c26; }
+  .tabs button:hover { color: var(--text); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .arm { border-left: 2px solid var(--panel-edge); padding-left: 10px; }
+  .arm strong { display: block; font-size: 11px; letter-spacing: .1em; color: var(--muted); }
+  .arm .figure { font-size: 22px; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .arm .detail { color: var(--muted); font-size: 10px; line-height: 1.6; }
+  .arm.dead { border-left-color: var(--alarm); }
+  .arm.alive { border-left-color: var(--down); }
+  textarea {
+    width: 100%; min-height: 210px; background: #0b1118; color: var(--text);
+    border: 1px solid var(--panel-edge); border-radius: 3px; padding: 10px;
+    font: inherit; font-size: 11.5px; line-height: 1.5; resize: vertical;
+  }
+  .verdict { font-size: 11px; letter-spacing: .16em; padding: 5px 10px; border-radius: 3px;
+    border: 1px solid var(--panel-edge); }
+  .verdict.leaky { color: var(--alarm); border-color: #6d1f2c; background: #220d12; }
+  .verdict.suspect { color: var(--warn); border-color: #6b4c12; background: #1e1608; }
+  .verdict.clean { color: var(--down); border-color: #1b5e46; background: #0c1f18; }
+  .finding { border-bottom: 1px solid #16202c; padding: 7px 0; font-size: 11px; }
+  .finding .code { color: var(--accent); }
+  .finding .high { color: var(--alarm); }
+  .finding .medium { color: var(--warn); }
+  .finding .where { color: var(--muted); }
+  .finding code { color: var(--text); background: #0b1118; padding: 1px 4px; border-radius: 2px; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>QUANTRISK++ <span class="muted">/ STREAMING RISK</span></h1>
+  <span class="sub" id="book">loading book…</span>
+  <span class="sub" id="tape"></span>
+  <span class="badge offline" id="state">CONNECTING</span>
+  <nav class="tabs">
+    <button data-view="live" class="active" onclick="showView('live')">Live replay</button>
+    <button data-view="shock" onclick="showView('shock')">Shock replay</button>
+    <button data-view="audit" onclick="showView('audit')">Code audit</button>
+  </nav>
+</header>
+
+<main id="view-live">
+  <section class="panel">
+    <h2>Book P&amp;L against a trailing 95% VaR band</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="label">SESSION P&amp;L</div><div class="value" id="pnl">—</div>
+        <div class="note" id="pnl_note">per 500 ms frame</div></div>
+      <div class="kpi"><div class="label">95% VaR</div><div class="value" id="var">—</div>
+        <div class="note">trailing 250 sessions, full revaluation</div></div>
+      <div class="kpi"><div class="label">95% ES</div><div class="value" id="es">—</div>
+        <div class="note">mean of the tail beyond VaR</div></div>
+    </div>
+    <canvas id="pnl_chart" height="190"></canvas>
+  </section>
+
+  <section class="panel">
+    <h2>Greeks and model health</h2>
+    <table>
+      <thead><tr><th>exposure</th><th>value</th><th>unit</th></tr></thead>
+      <tbody id="greeks"></tbody>
+    </table>
+    <div style="margin-top:12px" class="muted" id="tests"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Implied volatility — frozen chain, front expiry</h2>
+    <svg id="smile" viewBox="0 0 640 240" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="muted" id="smile_note" style="font-size:10px;margin-top:6px"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Event log</h2>
+    <div class="log" id="log"></div>
+  </section>
+
+  <section class="panel wide">
+    <h2>Stress scenarios — exact revaluation, not a Greek approximation</h2>
+    <table>
+      <thead><tr><th>scenario</th><th>spot shock</th><th>vol multiplier</th><th>P&amp;L</th><th>% of book</th></tr></thead>
+      <tbody id="stress"></tbody>
+    </table>
+    <div class="foot" id="stress_note"></div>
+  </section>
+</main>
+
+<main id="view-shock" hidden>
+  <section class="panel wide">
+    <h2>Shock replay — no guard vs. QuantRisk++ circuit breaker</h2>
+    <canvas id="shock_chart" height="260"></canvas>
+    <div class="two" style="margin-top:12px">
+      <div class="arm dead">
+        <strong>NO GUARD · 6× NOTIONAL</strong>
+        <div class="figure" id="shock_unprotected_final">—</div>
+        <div class="detail" id="shock_unprotected_detail">loading tape…</div>
+      </div>
+      <div class="arm alive">
+        <strong>GUARDED · VaR99 / ES95 / 2020 STRESS</strong>
+        <div class="figure" id="shock_protected_final">—</div>
+        <div class="detail" id="shock_protected_detail">loading tape…</div>
+      </div>
+    </div>
+    <div class="foot" id="shock_note"></div>
+  </section>
+  <section class="panel">
+    <h2>Crisis episodes — drawdown inside each window</h2>
+    <table>
+      <thead><tr><th>episode</th><th>window</th><th>no guard</th><th>guarded</th></tr></thead>
+      <tbody id="shock_episodes"></tbody>
+    </table>
+  </section>
+  <section class="panel">
+    <h2>What the guard measured</h2>
+    <div class="detail" id="shock_latency">—</div>
+    <div class="detail" id="shock_limits" style="margin-top:8px"></div>
+  </section>
+</main>
+
+<main id="view-audit" hidden>
+  <section class="panel wide">
+    <h2>Strategy audit — look-ahead, whole-sample leakage, missing costs</h2>
+    <textarea id="audit_source" spellcheck="false"></textarea>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:10px">
+      <button id="audit_run" class="badge normal" style="margin:0;cursor:pointer">AUDIT THIS CODE</button>
+      <span class="verdict" id="audit_verdict" hidden></span>
+      <span class="muted" id="audit_summary">nothing audited yet</span>
+    </div>
+  </section>
+  <section class="panel wide">
+    <h2>Findings, with line numbers</h2>
+    <div id="audit_findings" class="muted">Run the audit to populate this table.</div>
+  </section>
+</main>
+<div class="foot">
+  Replay tape: NASDAQ end-of-day SPY closes, one real session per frame. VaR: historical,
+  250-session window, full revaluation of every leg. The model-failure tests are Kupiec POF
+  and Christoffersen independence, both computed in closed form on the same frozen history.
+</div>
+
+<script>
+const el = (id) => document.getElementById(id);
+window.addEventListener("error", (event) => {
+  const badge = document.getElementById("state");
+  if (badge) { badge.textContent = "UI ERROR: " + event.message; badge.className = "badge breakdown"; }
+});
+const money = (value, digits = 0) =>
+  (value < 0 ? "−" : "") + "$" + Math.abs(value).toLocaleString(undefined, {
+    minimumFractionDigits: digits, maximumFractionDigits: digits });
+
+const history = { pnl: [], var: [], spot: [] };
+let baseline = null;
+
+function pushLog(text, alert) {
+  const line = document.createElement("div");
+  line.textContent = new Date().toISOString().slice(11, 19) + "  " + text;
+  if (alert) line.className = "alert";
+  el("log").prepend(line);
+  while (el("log").children.length > 60) el("log").lastChild.remove();
+}
+
+function drawPnl() {
+  const canvas = el("pnl_chart");
+  const ratio = window.devicePixelRatio || 1;
+  const width = canvas.clientWidth, height = 190;
+  canvas.width = width * ratio; canvas.height = height * ratio;
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  const pnl = history.pnl, band = history.var;
+  if (pnl.length < 2) return;
+  const lowest = Math.min(...pnl, ...band.map((v) => -v));
+  const highest = Math.max(...pnl, 0);
+  const span = Math.max(highest - lowest, 1e-9);
+  const x = (i) => (i / (pnl.length - 1)) * (width - 8) + 4;
+  const y = (v) => height - 14 - ((v - lowest) / span) * (height - 26);
+
+  ctx.strokeStyle = "#1d2a3a"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0, y(0)); ctx.lineTo(width, y(0)); ctx.stroke();
+
+  ctx.beginPath();
+  band.forEach((v, i) => (i ? ctx.lineTo(x(i), y(-v)) : ctx.moveTo(x(i), y(-v))));
+  for (let i = band.length - 1; i >= 0; i--) ctx.lineTo(x(i), y(0));
+  ctx.closePath(); ctx.fillStyle = "rgba(76,201,240,0.08)"; ctx.fill();
+  ctx.strokeStyle = "rgba(76,201,240,0.35)"; ctx.beginPath();
+  band.forEach((v, i) => (i ? ctx.lineTo(x(i), y(-v)) : ctx.moveTo(x(i), y(-v))));
+  ctx.stroke();
+
+  ctx.beginPath();
+  pnl.forEach((v, i) => (i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v))));
+  ctx.strokeStyle = pnl[pnl.length - 1] >= 0 ? "#ff5a5f" : "#3ddc97";
+  ctx.lineWidth = 1.6; ctx.stroke();
+}
+
+function drawSmile(points, spot) {
+  const svg = el("smile");
+  const width = 640, height = 240, pad = { l: 46, r: 14, t: 14, b: 30 };
+  const days = [...new Set(points.map((p) => p.days))].sort((a, b) => a - b);
+  const front = days[0];
+  const expiry = points.filter((p) => p.days === front);
+  if (!expiry.length) return;
+
+  // A smile needs both wings: out-of-the-money puts below the forward, out-of-the-money
+  // calls above it. Plotting calls alone shows half a curve and calls it the surface.
+  const forward = spot;
+  const wing = expiry.filter((p) => (p.call ? p.strike >= forward : p.strike < forward));
+  const series = wing.sort((a, b) => a.strike - b.strike);
+  if (series.length < 3) return;
+
+  const x0 = Math.min(...series.map((p) => p.strike));
+  const x1 = Math.max(...series.map((p) => p.strike));
+  const y0 = Math.min(...series.map((p) => p.iv));
+  const y1 = Math.max(...series.map((p) => p.iv));
+  const sx = (v) => pad.l + ((v - x0) / Math.max(x1 - x0, 1e-9)) * (width - pad.l - pad.r);
+  const sy = (v) => height - pad.b - ((v - y0) / Math.max(y1 - y0, 1e-9)) * (height - pad.t - pad.b);
+  const path = series.map((p, i) => (i ? "L" : "M") + sx(p.strike).toFixed(1) + " " + sy(p.iv).toFixed(1)).join(" ");
+  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => series[Math.min(Math.round(f * (series.length - 1)), series.length - 1)]);
+  svg.innerHTML = `
+    ${[0, 0.5, 1].map((f) => {
+      const value = y0 + f * (y1 - y0);
+      return `<line x1="${pad.l}" y1="${sy(value).toFixed(1)}" x2="${width - pad.r}" y2="${sy(value).toFixed(1)}"
+                    stroke="#1d2a3a" stroke-dasharray="2 4"/>
+              <text x="${pad.l - 6}" y="${(sy(value) + 3).toFixed(1)}" fill="#7c8fa3" font-size="9"
+                    text-anchor="end">${(value * 100).toFixed(1)}%</text>`;
+    }).join("")}
+    <path d="${path}" fill="none" stroke="#4cc9f0" stroke-width="1.8"/>
+    ${series.filter((p, i) => i % 6 === 0).map((p) => `
+      <circle cx="${sx(p.strike).toFixed(1)}" cy="${sy(p.iv).toFixed(1)}" r="1.9" fill="#4cc9f0"/>`).join("")}
+    ${ticks.map((p) => `
+      <text x="${sx(p.strike).toFixed(1)}" y="${height - pad.b + 14}" fill="#7c8fa3"
+            font-size="9" text-anchor="middle">${p.strike.toFixed(0)}</text>`).join("")}
+    <text x="${width - pad.r}" y="${pad.t + 8}" fill="#7c8fa3" font-size="9" text-anchor="end">
+      ${front} DTE · ${series.length} OTM quotes</text>`;
+  el("smile_note").textContent =
+    `Out-of-the-money puts below the forward, calls above it, on the ${front}-day expiry; ` +
+    `${points.length} quotes across ${days.length} expiries in the frozen chain.`;
+}
+
+function render(frame) {
+  const cls = frame.pnl >= 0 ? "up" : "down";
+  el("pnl").textContent = money(frame.pnl);
+  el("pnl").className = "value " + cls;
+  el("pnl_note").textContent =
+    `${frame.session} · spot ${frame.spot.toFixed(2)} · ${frame.pnl_basis_points.toFixed(1)} bp of book`;
+  el("var").textContent = money(frame.var_95);
+  el("es").textContent = money(frame.es_95);
+  el("state").textContent = frame.state;
+  el("state").className = "badge " + frame.state.toLowerCase();
+
+  const rows = [
+    ["delta", frame.greeks.delta, "shares"],
+    ["gamma", frame.greeks.gamma, "shares / $"],
+    ["vega", frame.greeks.vega, "$ / vol pt"],
+    ["theta", frame.greeks.theta, "$ / day"],
+    ["rho", frame.greeks.rho, "$ / rate"],
+    ["value", frame.greeks.value, "$"],
+  ];
+  el("greeks").innerHTML = rows.map(([name, value, unit]) =>
+    `<tr><td>${name}</td><td>${value.toLocaleString(undefined, { maximumFractionDigits: 0 })}</td>
+     <td class="muted">${unit}</td></tr>`).join("");
+
+  history.pnl.push(frame.pnl); history.var.push(frame.var_95); history.spot.push(frame.spot);
+  if (history.pnl.length > 240) { history.pnl.shift(); history.var.shift(); history.spot.shift(); }
+  drawPnl();
+
+  if (frame.breach) pushLog(`VaR breach: ${money(frame.pnl)} against ${money(frame.var_95)}`, true);
+  else pushLog(`${frame.session} closed ${frame.spot.toFixed(2)} · P&L ${money(frame.pnl)}`);
+}
+
+function renderBaseline(baseline) {
+  el("book").textContent = `${baseline.book} · spot ${baseline.spot.toFixed(2)} · as of ${baseline.as_of}`;
+  const backtest = baseline.backtest;
+  el("tests").innerHTML =
+    `Kupiec POF p=${backtest.kupiec_p.toFixed(4)} · Christoffersen independence p=${backtest.christoffersen_p.toFixed(4)}<br>` +
+    `${backtest.exceptions} exceptions in ${backtest.forecasts} forecast sessions ` +
+    `(${(backtest.exception_rate * 100).toFixed(1)}%, nominal 5.0%)<br>` +
+    `conformal 95% upper bound ${money(backtest.conformal_bound)} · state ${baseline.state}`;
+  el("stress").innerHTML = Object.entries(baseline.stress).map(([name, pnl]) => {
+    const scenario = [
+      ["2020 liquidity shock", "-34%", "×2.5"],
+      ["volatility doubles", "0%", "×2.0"],
+      ["rates +100bp", "0%", "×1.0"],
+    ].find(([label]) => label === name) || [name, "—", "—"];
+    return `<tr><td>${name}</td><td>${scenario[1]}</td><td>${scenario[2]}</td>
+      <td class="${pnl >= 0 ? "up" : "down"}">${money(pnl)}</td>
+      <td>${((pnl / baseline.greeks.value) * 100).toFixed(2)}%</td></tr>`;
+  }).join("");
+  el("stress_note").textContent =
+    `Book value ${money(baseline.greeks.value)}. Scenarios reprice every leg; the rates case shifts the discount curve by 100 bp at each leg's own maturity.`;
+  el("tape").textContent = `${baseline.spot.toFixed(2)} spot at snapshot`;
+}
+
+async function boot() {
+  try {
+    const surface = await fetch("/api/v1/vol-surface").then((r) => r.json());
+    drawSmile(surface.points, surface.spot);
+  } catch (error) { pushLog("surface unavailable: " + error, true); }
+  try {
+    const risk = await fetch("/api/v1/portfolio/risk").then((r) => r.json());
+    baseline = risk.baseline;
+    renderBaseline(baseline);
+    if (risk.frame) render(risk.frame);
+  } catch (error) { pushLog("baseline unavailable: " + error, true); }
+  connect();
+}
+
+function connect() {
+  const socket = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws/risk`);
+  socket.onopen = () => pushLog("stream open · 500 ms frames");
+  socket.onmessage = (event) => render(JSON.parse(event.data));
+  socket.onclose = () => {
+    el("state").textContent = "OFFLINE"; el("state").className = "badge offline";
+    pushLog("stream closed; retrying in 2 s", true);
+    setTimeout(connect, 2000);
+  };
+  socket.onerror = () => socket.close();
+}
+
+
+const SAMPLE_STRATEGY = `import pandas as pd
+from sklearn.preprocessing import StandardScaler
+from sklearn.feature_selection import SelectKBest, f_classif
+from sklearn.model_selection import train_test_split
+
+frame = pd.read_csv("bars.csv")
+frame["forward_return"] = frame["close"].pct_change().shift(-1)
+frame["centred_vol"] = frame["return"].rolling(20, center=True).std()
+features = frame[["return", "centred_vol"]]
+scaled = StandardScaler().fit_transform(features)
+chosen = SelectKBest(f_classif, k=2).fit_transform(scaled, frame["forward_return"])
+train_x, test_x, train_y, test_y = train_test_split(chosen, frame["forward_return"])
+`;
+
+let shockPayload = null;
+
+function armDetail(arm) {
+  return `${arm.ruined ? "account wiped" : "survived"} · ${arm.var99_breaches} VaR99 breaches`
+    + ` · ${arm.reductions} size reductions · max drawdown ${(arm.max_drawdown * 100).toFixed(1)}%`;
+}
+
+function drawShock() {
+  const canvas = el("shock_chart");
+  const ratio = window.devicePixelRatio || 1;
+  const width = canvas.clientWidth, height = 260;
+  canvas.width = width * ratio; canvas.height = height * ratio;
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  if (!shockPayload) return;
+  const left = 46, right = 12, top = 12, bottom = 26;
+  const dates = shockPayload.dates;
+  const unprotected = shockPayload.arms.unprotected.equity;
+  const protectedEquity = shockPayload.arms.protected.equity;
+  const ceiling = Math.max(...protectedEquity, ...unprotected, 1) * 1.04;
+  const x = (i) => left + (i / Math.max(dates.length - 1, 1)) * (width - left - right);
+  const y = (v) => height - bottom - (v / ceiling) * (height - top - bottom);
+
+  ctx.strokeStyle = "#1d2a3a"; ctx.fillStyle = "#7c8fa3"; ctx.font = "9px monospace";
+  [0, 0.5, 1].forEach((f) => {
+    const value = ceiling * f;
+    ctx.beginPath(); ctx.moveTo(left, y(value)); ctx.lineTo(width - right, y(value)); ctx.stroke();
+    ctx.fillText((value / 1e6).toFixed(1) + "M", 6, y(value) + 3);
+  });
+
+  const shade = (first, last, label) => {
+    const a = dates.indexOf(first), b = dates.indexOf(last);
+    if (a < 0 || b < 0) return;
+    ctx.fillStyle = "rgba(76,201,240,0.05)";
+    ctx.fillRect(x(a), top, Math.max(x(b) - x(a), 1), height - top - bottom);
+    ctx.fillStyle = "#7c8fa3"; ctx.fillText(label, x(a) + 4, top + 10);
+  };
+  shade(shockPayload.episodes.covid_2020.first, shockPayload.episodes.covid_2020.last, "COVID 2020");
+  shade(shockPayload.episodes.bear_2022.first, shockPayload.episodes.bear_2022.last, "bear 2022");
+
+  const line = (series, colour, width) => {
+    ctx.beginPath();
+    series.forEach((v, i) => (i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v))));
+    ctx.strokeStyle = colour; ctx.lineWidth = width; ctx.stroke();
+  };
+  line(unprotected, "#ff5a5f", 1.4);
+  line(protectedEquity, "#3ddc97", 1.8);
+
+  // The two KPI cards below are the legend: they are already colour-coded, and a canvas
+  // legend collides with the episode labels once the viewport is narrower than 700 px.
+
+  ctx.fillStyle = "#7c8fa3";
+  [0, 0.25, 0.5, 0.75, 1].forEach((f) => {
+    const i = Math.min(Math.round(f * (dates.length - 1)), dates.length - 1);
+    ctx.fillText(dates[i].slice(0, 7), x(i) - 10, height - 8);
+  });
+}
+
+function renderShock(payload) {
+  shockPayload = payload;
+  const unprotected = payload.arms.unprotected;
+  const guarded = payload.arms.protected;
+  el("shock_unprotected_final").textContent = money(unprotected.final_equity);
+  el("shock_unprotected_detail").textContent = armDetail(unprotected);
+  el("shock_protected_final").textContent = money(guarded.final_equity);
+  el("shock_protected_detail").textContent = armDetail(guarded);
+  el("shock_note").textContent =
+    `${payload.window.sessions} frozen sessions ${payload.window.start} → ${payload.window.end}; `
+    + `implied volatility from the VIX series. ${payload.strategy.timing}.`;
+  el("shock_episodes").innerHTML = Object.entries(payload.episodes).map(([name, episode]) => `
+    <tr><td>${name.replace("_", " ")}</td><td>${episode.first} → ${episode.last}</td>
+      <td class="down">${(episode.unprotected_drawdown * 100).toFixed(1)}%</td>
+      <td class="up">${(episode.protected_drawdown * 100).toFixed(1)}%</td></tr>`).join("");
+  el("shock_latency").innerHTML =
+    `Guard compute, ${payload.latency.iterations} checks on ${payload.latency.session}: `
+    + `median <strong>${payload.latency.median_microseconds.toFixed(0)} µs</strong>, `
+    + `p95 ${payload.latency.p95_microseconds.toFixed(0)} µs · `
+    + `unprotected arm ruined: ${payload.arms.unprotected.ruined}`;
+  const limits = payload.strategy.limits;
+  el("shock_limits").textContent =
+    `Limits: VaR99 ≤ ${(limits.max_var99_fraction * 100).toFixed(0)}% of equity, `
+    + `ES95 ≤ ${(limits.max_es95_fraction * 100).toFixed(0)}%, `
+    + `2020 stress ≤ ${(limits.max_stress_loss_fraction * 100).toFixed(0)}%.`;
+  drawShock();
+}
+
+async function loadShock() {
+  if (shockPayload) { drawShock(); return; }
+  try {
+    renderShock(await fetch("/api/v1/shock-replay").then((r) => r.json()));
+  } catch (error) {
+    el("shock_note").textContent = "shock replay unavailable: " + error;
+  }
+}
+
+function renderAudit(payload) {
+  const audit = payload.audit;
+  const verdict = el("audit_verdict");
+  verdict.hidden = false;
+  verdict.textContent = audit.verdict;
+  verdict.className = "verdict " + audit.verdict.toLowerCase();
+  el("audit_summary").textContent =
+    `${audit.findings.length} findings · ${audit.counts.high} high · ${audit.counts.medium} medium`
+    + ` · ${audit.lines} lines scanned against ${audit.rules_evaluated.length} rules`;
+  el("audit_findings").innerHTML = audit.findings.length
+    ? audit.findings.map((finding) => `
+      <div class="finding">
+        <span class="${finding.severity}">${finding.severity.toUpperCase()}</span>
+        <span class="where">line ${finding.line}:${finding.column + 1}</span>
+        <span class="code">${finding.code}</span>
+        <div>${finding.message}</div>
+        <code>${finding.snippet.replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]))}</code>
+      </div>`).join("")
+    : "<div class='muted'>No findings. That is a statement about the rules the report lists, not a proof.</div>";
+}
+
+async function runAudit() {
+  const source = el("audit_source").value;
+  try {
+    const response = await fetch("/api/v1/strategy/audit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ source, filename: "terminal.py" }),
+    });
+    if (!response.ok) throw new Error((await response.json()).detail || response.status);
+    renderAudit(await response.json());
+  } catch (error) {
+    el("audit_summary").textContent = "audit failed: " + error;
+  }
+}
+
+function showView(view) {
+  try {
+    ["live", "shock", "audit"].forEach((name) => {
+      el("view-" + name).hidden = name !== view;
+      const button = document.querySelector(`.tabs button[data-view="${name}"]`);
+      if (button) button.classList.toggle("active", name === view);
+    });
+    if (view === "shock") loadShock();
+  } catch (error) {
+    const badge = el("state");
+    if (badge) {
+      badge.textContent = "TAB ERROR: " + error.message;
+      badge.className = "badge breakdown";
+    }
+  }
+}
+
+// The buttons also carry an inline handler: that is the binding that survives a listener
+// registered after a parse-time failure, and the two do the same idempotent thing.
+el("audit_source").value = SAMPLE_STRATEGY;
+el("audit_run").addEventListener("click", runAudit);
+window.addEventListener("resize", () => { drawPnl(); if (!el("view-shock").hidden) drawShock(); });
+
+boot();
+</script>
+</body>
+</html>

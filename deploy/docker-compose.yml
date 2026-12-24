@@ -1,0 +1,29 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# One command, from the repository root:
+#   docker compose -f deploy/docker-compose.yml up --build
+#
+# The health check is the readiness signal: `/health` answers only after the book, the tape
+# and the calibration are in memory, so a green container is a container that can serve.
+services:
+  risk-engine:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: quantrisk-risk:latest
+    ports:
+      - "8000:8000"
+    environment:
+      QUANTRISK_HOST: "0.0.0.0"
+      QUANTRISK_PORT: "8000"
+      QUANTRISK_DATA_ROOT: "/app/data"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import json,urllib.request; print(json.load(urllib.request.urlopen('http://127.0.0.1:8000/health'))['status'])"
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped

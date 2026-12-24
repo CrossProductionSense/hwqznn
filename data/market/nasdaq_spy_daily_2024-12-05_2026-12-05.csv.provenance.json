@@ -1,0 +1,14 @@
+{
+  "source": "Nasdaq public end-of-day history (api.nasdaq.com)",
+  "url": "https://api.nasdaq.com/api/quote/SPY/historical?assetclass=etf&fromdate=2024-12-05&todate=2026-12-05&limit=9999",
+  "series_id": "SPY daily OHLCV",
+  "retrieved_at_utc": "2026-12-05T09:17:31+00:00",
+  "sha256": "a3d54c1e4f38e7afed89710f71a61a6662d4444ca9cfa58ec52a75ffad55aa6c",
+  "bytes": 24116,
+  "license": "Nasdaq public website data; end-of-day, informational use",
+  "request_policy": "",
+  "note": "unadjusted closes as published; no dividend or split adjustment is applied",
+  "extra": {
+    "rows": 501
+  }
+}

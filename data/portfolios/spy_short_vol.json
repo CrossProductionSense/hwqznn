@@ -1,0 +1,12 @@
+{
+  "name": "SPY short-volatility carry with a long hedge",
+  "spot": 728.14,
+  "as_of": "2026-12-05",
+  "convention": "quantity is in share equivalents; one listed contract is 100. Volatilities are the frozen chain's implied vols at these strikes and the 2026-12-31 expiry.",
+  "legs": [
+    {"kind": "spot", "label": "SPY shares", "quantity": 2000},
+    {"kind": "option", "label": "short 40 x 700 put", "type": "put", "strike": 700.0, "quantity": -4000, "maturity": 0.071233, "volatility": 0.217283},
+    {"kind": "option", "label": "long 20 x 760 call", "type": "call", "strike": 760.0, "quantity": 2000, "maturity": 0.071233, "volatility": 0.134795},
+    {"kind": "option", "label": "short 15 x 660 put", "type": "put", "strike": 660.0, "quantity": -1500, "maturity": 0.071233, "volatility": 0.281364}
+  ]
+}
