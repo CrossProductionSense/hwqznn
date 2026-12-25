@@ -6,4 +6,4 @@ fastapi>=0.115,<1
 uvicorn[standard]>=0.32,<1
 # uvicorn's auto-detected WebSocket implementation rejected the handshake in this
 # environment; wsproto is the protocol that was verified end to end.
-wsproto>=0.15,<1
+wsproto>=1.3.2,<2
